@@ -68,6 +68,16 @@ describe.each(['uk', 'en'] as const)('%s page: install step', (lang) => {
     load(lang);
     expect(document.querySelector('.footer')!.textContent).toContain(lang === 'uk' ? 'бета 1.2.4' : 'beta 1.2.4');
   });
+
+  it('parts the title and the footer with «|», never «·» (Olesia, 2026-11-29, FIXES-1.3 item 14)', () => {
+    load(lang);
+    expect(document.title).toContain('body.log | ');
+    expect(document.title).not.toContain('·');
+    const footer = document.querySelector('.footer')!.textContent!;
+    expect(footer).toContain(lang === 'uk' ? 'body.log | бета' : 'body.log | beta');
+    expect(footer).not.toContain('·');
+    expect(document.querySelector('.footer .sep')!.getAttribute('aria-hidden')).toBe('true');
+  });
 });
 
 describe('the Ukrainian page keeps the letter apostrophe ʼ', () => {
