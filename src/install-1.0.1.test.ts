@@ -64,9 +64,9 @@ describe.each(['uk', 'en'] as const)('%s page: install step', (lang) => {
     expect(document.querySelectorAll('#steps-iphone li')).toHaveLength(4);
   });
 
-  it('shows the version of the app in the footer: beta 1.2.4 since 2026-11-23 (Olesia)', () => {
+  it('shows the version of the app in the footer: beta 1.3.0 since 2026-11-29 (Olesia)', () => {
     load(lang);
-    expect(document.querySelector('.footer')!.textContent).toContain(lang === 'uk' ? 'бета 1.2.4' : 'beta 1.2.4');
+    expect(document.querySelector('.footer')!.textContent).toContain(lang === 'uk' ? 'бета 1.3.0' : 'beta 1.3.0');
   });
 
   it('parts the title and the footer with «|», never «·» (Olesia, 2026-11-29, FIXES-1.3 item 14)', () => {
