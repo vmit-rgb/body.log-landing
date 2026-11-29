@@ -600,6 +600,11 @@ summary::-webkit-details-marker {
   padding: 16px var(--pad-screen-x) 24px;
 }
 
+/* «|» between the parts of a line, in the accent, as in the app (body.log .sep; Olesia, 2026-11-29, FIXES-1.3 item 14) */
+.sep {
+  color: var(--accent);
+}
+
 /*
  * «вгору», as in the app (body.log src/styles/home.css .to-top, Figma button/to-top 288:10620):
  * round, accent ring, floats bottom right; on desktop by the right edge of the page
