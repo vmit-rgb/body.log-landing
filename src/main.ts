@@ -9,6 +9,7 @@ import { mountInstallDemos } from './install-demo';
 import { mountFlight } from './flight';
 import { mountHero } from './hero-scene';
 import { wireCases } from './cases';
+import { mountChat } from './ai-chat';
 import { initLanding } from './landing';
 import { detectPlatform } from './platform';
 import { wireReveal } from './reveal';
@@ -37,5 +38,7 @@ mountHero(document, {
 });
 // block 2: three made-up cases, each phone turns to its own sections
 wireCases(document, document.documentElement.lang === 'en' ? 'en' : 'uk');
+// block 3: the chat with an AI, played once when it comes on screen
+mountChat(document, { reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
 wireToTop(document);
 wireReveal(document, leaveLoading(document, performance.now()));

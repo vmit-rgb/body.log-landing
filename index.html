@@ -133,6 +133,53 @@
           <p class="t-body3 muted">приклади вигадані.</p>
         </section>
 
+        <section class="section" aria-labelledby="chat-title">
+          <h2 id="chat-title" class="t-h4">твоя програма за одну розмову</h2>
+          <p class="t-body1">копіюєш промпт, ШІ розпитує тебе й складає налаштування, вставляєш їх у застосунок.</p>
+          <div class="ai-chat" data-ai-chat>
+            <div class="ai-chat__phone">
+              <div class="ai-chat__status" aria-hidden="true"><span>9:41</span><i>▴ ▮</i></div>
+              <div class="ai-chat__head" aria-hidden="true"><span class="ai-chat__av">✦</span><span><b>чат зі ШІ</b><small>будь-який ШІ</small></span></div>
+              <div class="ai-chat__log" tabindex="0" role="region" aria-labelledby="chat-caption" data-chat-log>
+                <ol class="ai-chat__list" role="list">
+                  <li class="msg msg--me" data-hold="900"><span class="sr-only">ти: </span><span class="ai-chat__pill"><span class="ai-chat__doc" aria-hidden="true">≡</span><span>промпт body.log<small>текст · 1 файл</small></span></span></li>
+                  <li class="msg msg--ai" data-hold="900"><span class="sr-only">ШІ: </span><p>якою мовою тобі зручно спілкуватися? будь-якою.</p></li>
+                  <li class="msg msg--me" data-hold="700"><span class="sr-only">ти: </span>українською</li>
+                  <li class="msg msg--ai" data-hold="3200"><span class="sr-only">ШІ: </span><p>це не медична порада, і все можна змінити потім. що вмикаємо?</p><pre><span class="ai-chat__h">рух</span>
+1. ранкова розминка
+2. коротка розминка вдень
+3. тренування: вага, повторення, підходи
+4. прогулянки, велосипед, плавання
+<span class="ai-chat__h">стан</span>
+5. самопочуття: біль, тиск, пульс, нотатки
+6. їжа
+<span class="ai-chat__h">дрібниці</span>
+7. тижнева ціль · 8. фрази на головній · 9. колір</pre></li>
+                  <li class="msg msg--me" data-hold="800"><span class="sr-only">ти: </span>3, 4, 5, 7, 9</li>
+                  <li class="msg msg--ai" data-hold="1000"><span class="sr-only">ШІ: </span><p>чи врахувати щось: біль, травми, операції, обмеження руху?</p></li>
+                  <li class="msg msg--me" data-hold="800"><span class="sr-only">ти: </span>травма коліна. фізіотерапевт дав вправи</li>
+                  <li class="msg msg--ai" data-hold="1300"><span class="sr-only">ШІ: </span><p>це не медична порада: такі речі узгоджуй з фізіотерапевтом. надішли його вправи як є: списком, нотатками чи фото аркуша.</p></li>
+                  <li class="msg msg--me" data-hold="1100"><span class="sr-only">ти: </span>сідничний місток 3×12, розгинання коліна з резинкою 3×10, стійка на одній нозі 3×30 с, підйоми на носки 3×15</li>
+                  <li class="msg msg--ai" data-hold="1800"><span class="sr-only">ШІ: </span><p>ось що буде: тренування — 4 вправи від фізіотерапевта; ходьба; біль у коліні зранку, після тренування й ввечері; набряк так / ні; ціль 4 дні на тиждень; колір лавандовий. так?</p></li>
+                  <li class="msg msg--me" data-hold="700"><span class="sr-only">ти: </span>так</li>
+                  <li class="msg msg--ai" data-hold="900"><span class="sr-only">ШІ: </span><span class="ai-chat__code"><span class="ai-chat__bar" aria-hidden="true"><span>json</span><span>⧉ скопіювати</span></span><pre>{
+  "format": "phys-activity-profile",
+  "version": "0.1",
+  "lang": "uk",
+  "theme": { "accent": "violet" },
+  "workout": { … },
+  …
+}</pre></span><p>скопіюй увесь блок і встав у застосунок: «застосувати» на першому екрані.</p></li>
+                </ol>
+              </div>
+              <div class="ai-chat__input" aria-hidden="true"><span>повідомлення</span><b>↑</b></div>
+            </div>
+            <p class="t-body3 muted" id="chat-caption">розмова скорочена. чат гортається вгору: там уся розмова.</p>
+          </div>
+          <p class="t-body1">маєш вправи від фізіотерапевта? передай їх ШІ — і в застосунку буде саме твоя програма <b class="emo">&lt;3</b></p>
+          <p class="t-body2 muted">немає ШІ? на першому екрані є «почати без ШІ».</p>
+        </section>
+
         <section class="section" aria-labelledby="about-title">
           <h2 id="about-title" class="t-h4">що це і навіщо</h2>
           <p class="t-body1"><b class="brand">body.log</b> не зроблено під одну людину чи одну програму. хтось вносить вправи від фізіотерапевта й дивиться, як тіло на них відповідає. хтось цілий день сидить за компʼютером і між задачами розминає шию й спину. а хтось просто рухається вдома у своєму темпі — без спортзалу й без рекордів.</p>
@@ -183,23 +230,6 @@
                 <div class="shots">
                   <img class="shot shot--pair" src="/screens/2-morning-checkin.webp" width="480" height="1030" alt="самопочуття зранку: біль, сон, тиск, пульс із таймером, нотатка" loading="lazy" decoding="async" />
                   <img class="shot shot--pair" src="/screens/5-workout.webp" width="480" height="1030" alt="тренування: підходи, вага, секундомір і «минулого разу»" loading="lazy" decoding="async" />
-                </div>
-              </div>
-            </details>
-
-            <details class="feature" data-accordion>
-              <summary class="feature__trigger">
-                <span class="feature__row"><span class="feature__title">твоя програма за одну розмову</span><span class="icon-pm icon-pm--big" aria-hidden="true"></span></span>
-                <span class="feature__meta t-body1">налаштовує твій ШІ. або почни без ШІ, на прикладах</span>
-              </summary>
-              <div class="feature__body">
-                <div class="feature__text t-body2">
-                  <p>скопіюй промпт -> ШІ розпитає тебе й складе налаштування -> встав їх у застосунок.</p>
-                  <p>маєш вправи від фізіотерапевта? передай їх ШІ — і в застосунку буде саме твоя програма <b class="emo">&lt;3</b>.</p>
-                </div>
-                <div class="shots">
-                  <img class="shot shot--pair" src="/screens/3-morning-warmup.webp" width="480" height="1030" alt="ранкова розминка з рівнями: мінімум, повна, коли болить" loading="lazy" decoding="async" />
-                  <img class="shot shot--pair" src="/screens/4-daytime-warmup.webp" width="480" height="1030" alt="денна розминка: повзунок затерплості й вибір зони" loading="lazy" decoding="async" />
                 </div>
               </div>
             </details>

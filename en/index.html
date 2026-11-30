@@ -133,6 +133,53 @@
           <p class="t-body3 muted">the examples are made up.</p>
         </section>
 
+        <section class="section" aria-labelledby="chat-title">
+          <h2 id="chat-title" class="t-h4">your programme in one conversation</h2>
+          <p class="t-body1">you copy the prompt, the AI asks you questions and puts your settings together, you paste them into the app.</p>
+          <div class="ai-chat" data-ai-chat>
+            <div class="ai-chat__phone">
+              <div class="ai-chat__status" aria-hidden="true"><span>9:41</span><i>▴ ▮</i></div>
+              <div class="ai-chat__head" aria-hidden="true"><span class="ai-chat__av">✦</span><span><b>chat with AI</b><small>any AI</small></span></div>
+              <div class="ai-chat__log" tabindex="0" role="region" aria-labelledby="chat-caption" data-chat-log>
+                <ol class="ai-chat__list" role="list">
+                  <li class="msg msg--me" data-hold="900"><span class="sr-only">you: </span><span class="ai-chat__pill"><span class="ai-chat__doc" aria-hidden="true">≡</span><span>body.log prompt<small>text · 1 file</small></span></span></li>
+                  <li class="msg msg--ai" data-hold="900"><span class="sr-only">AI: </span><p>which language is easiest for you? any language works.</p></li>
+                  <li class="msg msg--me" data-hold="700"><span class="sr-only">you: </span>english</li>
+                  <li class="msg msg--ai" data-hold="3200"><span class="sr-only">AI: </span><p>this isn't medical advice, and you can change everything later. what shall we switch on?</p><pre><span class="ai-chat__h">movement</span>
+1. morning warm-up
+2. a short warm-up during the day
+3. workout: weight, reps, sets
+4. walks, cycling, swimming
+<span class="ai-chat__h">how you feel</span>
+5. wellbeing: pain, blood pressure, pulse, notes
+6. food
+<span class="ai-chat__h">small things</span>
+7. weekly goal · 8. phrases on home · 9. colour</pre></li>
+                  <li class="msg msg--me" data-hold="800"><span class="sr-only">you: </span>3, 4, 5, 7, 9</li>
+                  <li class="msg msg--ai" data-hold="1000"><span class="sr-only">AI: </span><p>anything to keep in mind: pain, injuries, surgery, limits on movement?</p></li>
+                  <li class="msg msg--me" data-hold="800"><span class="sr-only">you: </span>knee injury. my physio gave me exercises</li>
+                  <li class="msg msg--ai" data-hold="1300"><span class="sr-only">AI: </span><p>this isn't medical advice: check these things with your physio. send me the exercises as they are: a list, notes or a photo of the sheet.</p></li>
+                  <li class="msg msg--me" data-hold="1100"><span class="sr-only">you: </span>glute bridge 3×12, band knee extension 3×10, single-leg stand 3×30 s, calf raises 3×15</li>
+                  <li class="msg msg--ai" data-hold="1800"><span class="sr-only">AI: </span><p>here's the plan: workout — 4 exercises from your physio; walking; knee pain in the morning, after the workout and in the evening; swelling yes / no; goal 4 days a week; colour lavender. ok?</p></li>
+                  <li class="msg msg--me" data-hold="700"><span class="sr-only">you: </span>ok</li>
+                  <li class="msg msg--ai" data-hold="900"><span class="sr-only">AI: </span><span class="ai-chat__code"><span class="ai-chat__bar" aria-hidden="true"><span>json</span><span>⧉ copy</span></span><pre>{
+  "format": "phys-activity-profile",
+  "version": "0.1",
+  "lang": "en",
+  "theme": { "accent": "violet" },
+  "workout": { … },
+  …
+}</pre></span><p>copy the whole block and paste it into the app: “apply” on the first screen.</p></li>
+                </ol>
+              </div>
+              <div class="ai-chat__input" aria-hidden="true"><span>message</span><b>↑</b></div>
+            </div>
+            <p class="t-body3 muted" id="chat-caption">the chat is shortened. it scrolls up: the whole chat is there.</p>
+          </div>
+          <p class="t-body1">got exercises from a physiotherapist? give them to your AI, and the app will have your own programme <b class="emo">&lt;3</b></p>
+          <p class="t-body2 muted">no AI? the first screen has “start without AI”.</p>
+        </section>
+
         <section class="section" aria-labelledby="about-title">
           <h2 id="about-title" class="t-h4">what it's for</h2>
           <p class="t-body1"><b class="brand">body.log</b> isn't made for one person or one programme. some people add exercises from their physiotherapist and watch how their body responds. some sit at a computer all day and stretch their neck and back between tasks. and some just move at home at their own pace — no gym, no chasing records.</p>
@@ -183,23 +230,6 @@
                 <div class="shots">
                   <img class="shot shot--pair" src="/screens/en/2-morning-checkin.webp" width="480" height="1030" alt="morning wellbeing: pain, sleep, blood pressure, pulse with a timer, a note" loading="lazy" decoding="async" />
                   <img class="shot shot--pair" src="/screens/en/5-workout.webp" width="480" height="1030" alt="workout: sets, weight, a stopwatch and “last time”" loading="lazy" decoding="async" />
-                </div>
-              </div>
-            </details>
-
-            <details class="feature" data-accordion>
-              <summary class="feature__trigger">
-                <span class="feature__row"><span class="feature__title">your programme in one conversation</span><span class="icon-pm icon-pm--big" aria-hidden="true"></span></span>
-                <span class="feature__meta t-body1">your AI sets it up. or start without AI, with examples</span>
-              </summary>
-              <div class="feature__body">
-                <div class="feature__text t-body2">
-                  <p>copy the prompt -> the AI asks you questions and puts your settings together -> paste them into the app.</p>
-                  <p>got exercises from a physiotherapist? give them to your AI, and the app will have your own programme <b class="emo">&lt;3</b></p>
-                </div>
-                <div class="shots">
-                  <img class="shot shot--pair" src="/screens/en/3-morning-warmup.webp" width="480" height="1030" alt="morning warm-up with levels: minimum, full, when it hurts" loading="lazy" decoding="async" />
-                  <img class="shot shot--pair" src="/screens/en/4-daytime-warmup.webp" width="480" height="1030" alt="daytime warm-up: a numbness slider and a choice of zone" loading="lazy" decoding="async" />
                 </div>
               </div>
             </details>

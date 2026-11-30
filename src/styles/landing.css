@@ -394,6 +394,249 @@ summary::-webkit-details-marker {
   font-weight: 700;
 }
 
+/* read by screen readers only («ти:» / «ШІ:» before each line of the chat) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * block 3: the chat with an AI (src/ai-chat.ts; the workspace prototype
+ * CHAT-ANIMATION.html). A neutral messenger in system greys, so it reads as
+ * «not body.log», no service's name or logo; dark in both themes, like the
+ * screenshots. The phone stands still, the chat inside scrolls up.
+ */
+.ai-chat {
+  --sys: #2b2b2e;
+  --sys-2: #3a3a3e;
+  --sys-3: #1f1f21;
+  --sys-line: rgb(255 255 255 / 10%);
+  --sys-ink: #e6e6e8;
+  --sys-mute: #a0a0a6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-items);
+  text-align: center;
+}
+.ai-chat__phone {
+  display: flex;
+  flex-direction: column;
+  width: 232px;
+  height: 472px;
+  padding: 6px;
+  border: 1.6px solid rgb(233 233 233 / 35%);
+  border-radius: 38px;
+  background: #0d0d0d;
+  color: var(--sys-ink);
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: start;
+}
+.ai-chat__phone > * {
+  background: var(--sys-3);
+}
+.ai-chat__status {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  height: 24px;
+  padding: 0 18px;
+  border-radius: 32px 32px 0 0;
+  font-size: 9px;
+}
+.ai-chat__status i {
+  font-style: normal;
+  letter-spacing: 1px;
+}
+.ai-chat__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 8px;
+  border-bottom: 1px solid var(--sys-line);
+}
+.ai-chat__av {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sys-2);
+  color: var(--sys-mute);
+  font-size: 9px;
+}
+.ai-chat__head b {
+  display: block;
+  font-size: 10px;
+}
+.ai-chat__head small {
+  display: block;
+  color: var(--sys-mute);
+  font-size: 8px;
+}
+.ai-chat__log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--sys-2) transparent;
+  scrollbar-width: thin;
+}
+.ai-chat__log:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.ai-chat__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 10px 6px;
+  list-style: none;
+}
+.msg {
+  max-width: 88%;
+}
+.msg--me {
+  align-self: flex-end;
+  padding: 6px 9px;
+  border-radius: 12px 12px 4px 12px;
+  background: var(--sys-2);
+}
+.msg--ai {
+  align-self: flex-start;
+  padding: 2px;
+}
+.msg p {
+  margin: 0;
+}
+.msg > * + p,
+.msg > p + pre,
+.msg > p + .ai-chat__code {
+  margin-top: 6px;
+}
+.msg pre {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--sys);
+  color: var(--sys-ink);
+  font: inherit;
+  white-space: pre-wrap;
+}
+.ai-chat__h {
+  color: var(--sys-mute);
+}
+.ai-chat__pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ai-chat__pill small {
+  display: block;
+  color: var(--sys-mute);
+  font-size: 8px;
+}
+.ai-chat__doc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--sys);
+  color: var(--sys-mute);
+  font-size: 9px;
+}
+.ai-chat__code {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--sys-line);
+  border-radius: 8px;
+  background: #0f0f10;
+}
+.ai-chat__bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 8px;
+  background: var(--sys);
+  color: var(--sys-mute);
+  font-size: 8px;
+}
+.ai-chat__code pre {
+  border-radius: 0;
+  background: none;
+  color: #cfcfd4;
+  font-size: 9px;
+}
+.ai-chat__input {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px 14px;
+  border-radius: 0 0 32px 32px;
+  color: var(--sys-mute);
+}
+.ai-chat__input span {
+  flex: 1;
+  padding: 6px 12px;
+  border: 1px solid var(--sys-line);
+  border-radius: 999px 0 0 999px;
+  border-right: 0;
+  background: var(--sys);
+}
+.ai-chat__input b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--sys-line);
+  border-left: 0;
+  border-radius: 0 999px 999px 0;
+  background: var(--sys);
+  color: var(--sys-ink);
+  font-weight: 400;
+}
+/* the lines still to come take no room; each comes in from 8 px below */
+.msg--waiting {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .msg {
+    animation: msg-in 360ms cubic-bezier(.2, .8, .2, 1);
+  }
+}
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.ai-chat__typing {
+  display: flex;
+  align-self: flex-start;
+  gap: 3px;
+  padding: 4px 2px;
+}
+.ai-chat__typing i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sys-mute);
+  animation: typing 1.2s infinite;
+}
+.ai-chat__typing i:nth-child(2) { animation-delay: 0.2s; }
+.ai-chat__typing i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.3; }
+  30% { opacity: 1; }
+}
+
 /* app screenshots (framed PNG → WebP, invented data) */
 .shot {
   display: block;
