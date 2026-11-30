@@ -7,6 +7,7 @@ import './styles/install-demo.css';
 import { leaveLoading } from './boot';
 import { mountInstallDemos } from './install-demo';
 import { mountFlight } from './flight';
+import { mountHero } from './hero-scene';
 import { initLanding } from './landing';
 import { detectPlatform } from './platform';
 import { wireReveal } from './reveal';
@@ -27,5 +28,11 @@ initLanding(
   demos,
 );
 mountFlight(document);
+// block 1 (LANDING-STRUCTURE.md): this month's ASCII scene and the switcher < month >
+mountHero(document, {
+  lang: document.documentElement.lang === 'en' ? 'en' : 'uk',
+  now: new Date(),
+  reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)'),
+});
 wireToTop(document);
 wireReveal(document, leaveLoading(document, performance.now()));

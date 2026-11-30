@@ -78,14 +78,22 @@
     <div class="columns">
       <main class="main">
         <section class="section section--hero" aria-labelledby="hero-title">
-          <h1 id="hero-title" class="hero__title">a movement diary that adapts to your body</h1>
-          <p class="t-body1">your exercises, your wellbeing questions, your scales. your AI sets it up in one conversation, and you can change anything, anytime.</p>
-          <p class="t-body1">free, no sign-up</p>
-          <a class="button-primary" href="#start">get started</a>
-          <div class="hero__screens">
-            <img class="shot hero__side" src="/screens/en/2-morning-checkin.webp" width="480" height="1030" alt="morning wellbeing screen: back pain slider, blood pressure, pulse and a note" loading="lazy" decoding="async" />
-            <img class="shot hero__main" src="/screens/en/1-dashboard.webp" width="480" height="1030" alt="body.log home screen: this week, 7-day averages with a chart, and the calendar" fetchpriority="high" decoding="async" />
-            <img class="shot hero__side" src="/screens/en/5-workout.webp" width="480" height="1030" alt="workout screen: sets with weight, a plank with a stopwatch, and “last time”" loading="lazy" decoding="async" />
+          <div class="hero__scene" data-hero-scene aria-hidden="true" hidden><canvas></canvas></div>
+          <div class="hero__words">
+            <h1 id="hero-title" class="hero__title">a movement diary that adapts to your body</h1>
+            <p class="t-body1">your settings, your exercises, your notes</p>
+          </div>
+          <div class="hero__months" data-hero-months hidden>
+            <div class="month-nav" data-month-nav>
+              <button type="button" class="month-nav__step" data-month-step="-1" aria-label="previous month"><svg viewBox="0 0 25 25" aria-hidden="true" focusable="false"><path d="M20.1719 6.77344L8.86426 12.8457L20.1719 18.2275V21.499L4.82812 13.9365V11.9004L20.1719 3.50098V6.77344Z" fill="currentColor"/></svg></button>
+              <p class="month-nav__name" data-month-name aria-live="polite"></p>
+              <button type="button" class="month-nav__step" data-month-step="1" aria-label="next month"><svg viewBox="0 0 25 25" aria-hidden="true" focusable="false"><path d="M20.1724 11.9004V13.9365L4.82764 21.5V18.2275L16.1362 12.8457L4.82764 6.77246V3.5L20.1724 11.9004Z" fill="currentColor"/></svg></button>
+            </div>
+            <p class="t-body3 muted">a new ASCII scene in the header every month — a reminder that time keeps moving.</p>
+          </div>
+          <div class="hero__start">
+            <p class="t-body1">free, no sign-up</p>
+            <a class="button-primary" href="#start">get started ↓</a>
           </div>
         </section>
 
@@ -228,8 +236,6 @@
               </div>
             </details>
           </div>
-
-          <p class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">plus a new ASCII scene in the header every month <b class="emo">:3</b></span></p>
         </section>
 
         <section class="section" aria-labelledby="warnings-title">
