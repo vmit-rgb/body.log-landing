@@ -8,6 +8,7 @@ import { leaveLoading } from './boot';
 import { mountInstallDemos } from './install-demo';
 import { mountFlight } from './flight';
 import { mountHero } from './hero-scene';
+import { wireCases } from './cases';
 import { initLanding } from './landing';
 import { detectPlatform } from './platform';
 import { wireReveal } from './reveal';
@@ -34,5 +35,7 @@ mountHero(document, {
   now: new Date(),
   reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)'),
 });
+// block 2: three made-up cases, each phone turns to its own sections
+wireCases(document, document.documentElement.lang === 'en' ? 'en' : 'uk');
 wireToTop(document);
 wireReveal(document, leaveLoading(document, performance.now()));

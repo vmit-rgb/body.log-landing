@@ -413,6 +413,50 @@ summary::-webkit-details-marker {
   flex-direction: column;
   align-items: center;
 }
+
+/*
+ * three made-up cases (LANDING-STRUCTURE.md, block 2, Olesia 2026-11-29): a strip
+ * on phones that snaps one by one and shows the edge of the next; three side by
+ * side on desktop. Under each phone a link turns its screens: home → the case's
+ * own section(s) → home (src/cases.ts); without JavaScript only home shows.
+ */
+.cases {
+  display: flex;
+  gap: var(--gap-group);
+  margin: 0 calc(-1 * var(--pad-screen-x));
+  padding: 0 var(--pad-screen-x) var(--gap-items);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pad-screen-x);
+  list-style: none;
+}
+.case {
+  display: flex;
+  flex: 0 0 min(72%, 260px);
+  flex-direction: column;
+  gap: var(--gap-items);
+  scroll-snap-align: start;
+}
+.case__phone .shot {
+  width: 100%;
+}
+.case__phone .shot[hidden] {
+  display: none;
+}
+.case__title {
+  margin: var(--gap-items) 0 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.case__next {
+  align-self: flex-start;
+  /* 14 px at least, as hints in the app since wave 8 */
+  font-size: 14px;
+}
+.case__next[hidden] {
+  display: none;
+}
 .settings-scroll {
   display: flex;
   flex-direction: column;
@@ -437,7 +481,8 @@ summary::-webkit-details-marker {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/screens/9-settings-frame.webp') center / 100% 100% no-repeat;
+  /* case 1's frame: its 💾 ✕ in its own lavender accent (landing-screenshots/personas, 2026-11-29) */
+  background: url('/screens/p1-settings-frame.webp') center / 100% 100% no-repeat;
   pointer-events: none;
 }
 .settings-scroll__screen {
@@ -874,6 +919,14 @@ summary::-webkit-details-marker {
   }
   .shot--pair {
     width: 171px;
+  }
+  /* the three cases side by side */
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
   }
   /* B1: on a computer the QR card leads to the app; the app doesn't install there */
   .tab-panel__go {

@@ -6,8 +6,9 @@ import enHtml from '../en/index.html?raw';
 
 describe('food on the landing', () => {
   it('is named among the things to set up, in both languages, without «КБЖУ»', () => {
-    expect(ukHtml).toContain('<p>їжа: що й коли їси, а за бажанням — білки, жири й вуглеводи. калорії рахуються самі.</p>');
-    expect(enHtml).toContain('<p>food: what and when you eat, and if you want, protein, fat and carbs. calories are counted for you.</p>');
+    // since the rewrite of «під тебе» from the result (LANDING-STRUCTURE.md, 2026-11-29): one of its examples
+    expect(ukHtml).toContain('<li>їжа — тільки якщо хочеш: що й коли їси, а за бажанням — білки, жири й вуглеводи. калорії рахуються самі.</li>');
+    expect(enHtml).toContain('<li>food — only if you want it: what and when you eat, and if you want, protein, fat and carbs. calories are counted for you.</li>');
     expect(ukHtml).not.toMatch(/кбжу/i);
   });
 

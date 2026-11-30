@@ -296,8 +296,8 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
 
     it('describe every screen for screen readers and reserve its size', () => {
       const shots = [...document.querySelectorAll<HTMLImageElement>('img')];
-      // the hero's three phones gave way to the ASCII scene (LANDING-STRUCTURE.md, block 1)
-      expect(shots.length).toBe(7);
+      // the hero's three phones gave way to the ASCII scene; the three cases bring 7 (LANDING-STRUCTURE.md, blocks 1–2)
+      expect(shots.length).toBe(14);
       for (const img of shots) {
         expect(img.alt.length).toBeGreaterThan(10);
         expect(img.getAttribute('width')).toMatch(/^\d+$/);
