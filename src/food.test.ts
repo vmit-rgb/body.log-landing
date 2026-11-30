@@ -15,7 +15,7 @@ describe('food on the landing', () => {
   it('has its warning among the [!] lines, right after the two there were', () => {
     for (const [html, line] of [
       [ukHtml, 'підрахунок їжі комусь допомагає, а комусь шкодить. секція «їжа» вмикається тільки за бажанням, без норм і оцінок.'],
-      [enHtml, 'counting food helps some people and harms others. the “food” section is on only if you want it, with no norms or grades.'],
+      [enHtml, "counting food helps some people and harms others. the “food” section is on only if you want it. it sets no targets and doesn't judge."],
     ] as const) {
       const warnings = [...html.matchAll(/marker--warn[^>]*>\[!\]<\/span><span class="t-body2">([^<]*)/g)].map((m) => m[1]);
       expect(warnings).toHaveLength(3);
