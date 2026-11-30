@@ -860,39 +860,64 @@ summary::-webkit-details-marker {
 /*
  * hero (LANDING-STRUCTURE.md, block 1, Olesia 2026-11-29): the month's ASCII
  * scene, the title, 48 px, the switcher < month > with its line, the way in.
- * The scene is the app's 430 × 460 frame, screen-wide on phones but never
- * taller than half the first screen: the header, the scene, the title and
- * the subtitle fit on one phone screen (Olesia, 2026-11-30). It stays dark in
- * both themes, as in the app; its top and bottom melt into the page (the
- * frame's own calm part starts at 336 of 460, empty by 446).
+ * The scene is the app's 430 × 460 frame without its empty bottom (shown to
+ * 400 of 460: the frame dissolves by itself from 336), screen-wide on phones
+ * but capped so the header, the scene, the title and the subtitle fit one
+ * phone screen. 24 px from the header to the scene, 32 px from the scene to
+ * the title; its top and bottom fade to nothing (Olesia, 2026-11-30). It
+ * stays dark in both themes, as in the app.
  */
-.section--hero {
-  /* the scene's height on phones, for the title that sits up on its empty bottom */
-  --scene-h: min(100vw * 460 / 430, 50svh);
+.section.section--hero {
+  /* the header's glass and the hero's touch, so no strip of bare background shows between them */
+  /* .columns keeps 48 − 12 px above the first section (glass.css) */
+  margin-top: calc(12px - var(--gap-huge));
+  /* the header's glass already ends 24 px under its text (the 48 px tap area of «укр / eng» + 12 px) */
+  padding-top: 0;
 }
 .hero__scene {
+  --scene-max: 40svh;
+  position: relative;
   align-self: center;
-  width: min(100vw, calc(50svh * 430 / 460));
-  aspect-ratio: 430 / 460;
-  /* right under the header: its faded top takes the 48 px of air instead */
-  margin-top: calc(-1 * var(--gap-huge));
+  width: min(100vw, calc(var(--scene-max) * 430 / 400));
+  aspect-ratio: 430 / 400;
+  overflow: hidden;
   background: var(--scene-bg);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 73%, transparent 90%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 73%, transparent 90%);
+  /*
+   * Both edges along an S-curve (smoothstep, stops every 10 % of the fade), as the app's
+   * fade under its header (home.css, wave 11): a straight ramp shows where it starts.
+   */
+  --fade: linear-gradient(to bottom,
+    rgb(0 0 0 / 0%) 0%, rgb(0 0 0 / 2.8%) 2.2%, rgb(0 0 0 / 10.4%) 4.4%, rgb(0 0 0 / 21.6%) 6.6%,
+    rgb(0 0 0 / 35.2%) 8.8%, rgb(0 0 0 / 50%) 11%, rgb(0 0 0 / 64.8%) 13.2%, rgb(0 0 0 / 78.4%) 15.4%,
+    rgb(0 0 0 / 89.6%) 17.6%, rgb(0 0 0 / 97.2%) 19.8%, rgb(0 0 0) 22%,
+    rgb(0 0 0) 70%, rgb(0 0 0 / 97.2%) 73%, rgb(0 0 0 / 89.6%) 76%, rgb(0 0 0 / 78.4%) 79%,
+    rgb(0 0 0 / 64.8%) 82%, rgb(0 0 0 / 50%) 85%, rgb(0 0 0 / 35.2%) 88%, rgb(0 0 0 / 21.6%) 91%,
+    rgb(0 0 0 / 10.4%) 94%, rgb(0 0 0 / 2.8%) 97%, rgb(0 0 0 / 0%) 100%);
+  /* and the sides, where a short screen leaves the scene narrower than the page */
+  --fade-x: linear-gradient(to right,
+    rgb(0 0 0 / 0%) 0%, rgb(0 0 0 / 21.6%) 3%, rgb(0 0 0 / 50%) 5%, rgb(0 0 0 / 78.4%) 7%, rgb(0 0 0) 10%,
+    rgb(0 0 0) 90%, rgb(0 0 0 / 78.4%) 93%, rgb(0 0 0 / 50%) 95%, rgb(0 0 0 / 21.6%) 97%, rgb(0 0 0 / 0%) 100%);
+  -webkit-mask-image: var(--fade), var(--fade-x);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade), var(--fade-x);
+  mask-composite: intersect;
   pointer-events: none;
 }
-/* the title starts where the scene is already clear (90 %), not under its empty bottom */
+/* 32 px from the scene's faded edge to the title */
 .hero__scene:not([hidden]) + .hero__words {
-  position: relative;
-  margin-top: calc(-0.1 * var(--scene-h) - var(--gap-group));
+  margin-top: calc(32px - var(--gap-group));
 }
 .hero__scene[hidden] {
   display: none;
 }
+/* the whole frame; the box shows its top 400 px */
 .hero__scene canvas {
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 430 / 460;
+}
+.hero__title .hl {
+  font-weight: inherit;
 }
 .hero__words,
 .hero__start {
@@ -960,6 +985,29 @@ summary::-webkit-details-marker {
   color: var(--ink);
   font-size: 17px;
   font-weight: 700;
+}
+/*
+ * After the first turn (src/hero-scene.ts, navToTitle): the switcher stands in
+ * the title's place, as big as a heading; the title stays in the page for
+ * screen readers and search only.
+ */
+.section--hero[data-browsing] .hero__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.section--hero[data-browsing] .hero__words .month-nav {
+  margin-left: -12px;
+}
+.section--hero[data-browsing] .hero__words .month-nav__name {
+  min-width: 9ch;
+  font-size: 34px;
+  font-weight: 660;
+  font-stretch: 63%;
+  text-align: center;
 }
 
 /* questions and «як ми працюємо» */
@@ -1202,13 +1250,21 @@ summary::-webkit-details-marker {
   .section--hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(280px, 46%, 340px);
+    /*
+     * the way in comes right under the text, however short it gets (the title
+     * leaves once the months are turned); the switcher's line right under the scene
+     */
     grid-template-areas:
       'words scene'
+      'start scene'
       'start months';
-    /* the way in and the switcher each sit right under their part */
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
     column-gap: 40px;
     row-gap: var(--gap-section);
+  }
+  .section.section--hero {
+    margin-top: 0;
+    padding-top: var(--pad-screen-x);
   }
   .hero__scene {
     grid-area: scene;

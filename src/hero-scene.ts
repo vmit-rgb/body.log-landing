@@ -14,7 +14,7 @@
  * Without JavaScript the scene and the switcher stay hidden; the text is all there.
  */
 
-import { MS, play } from './motion';
+import { EASE, MS, play } from './motion';
 import type { createEngine as CreateEngine } from './hero/engine.js';
 
 export type Lang = 'uk' | 'en';
@@ -205,7 +205,40 @@ export function mountHero(doc: Document, { lang, now, reducedMotion, make }: Her
   const scene = runScene(canvas, start, { reducedMotion, make: engines });
   const nav = months.querySelector<HTMLElement>('[data-month-nav]');
   if (!nav) throw new Error('the hero is missing [data-month-nav]');
+  const moveUp = navToTitle(doc, nav);
   wireMonthNav(nav, lang, start, (month) => {
+    moveUp();
     void scene.show(month).then(() => play(canvas, [{ opacity: 0.2 }, { opacity: 1 }], { duration: MS.s }));
   });
+}
+
+/**
+ * Olesia, 2026-11-30: once someone turns the months, the switcher flies up to
+ * the title's place; the title goes (kept for screen readers and search), the
+ * «твої, твої, твої» line stays under the switcher. The move plays as a FLIP
+ * (from where it was to where it lands, 420 ms); with «reduce motion» it is
+ * instant. Only the first turn moves it. The focus stays on the arrow pressed.
+ */
+function navToTitle(doc: Document, nav: HTMLElement): () => void {
+  let moved = false;
+  return () => {
+    if (moved) return;
+    const hero = nav.closest<HTMLElement>('.section--hero');
+    const sub = hero?.querySelector<HTMLElement>('.hero__sub');
+    if (!hero || !sub) return;
+    moved = true;
+    const focused = doc.activeElement;
+    const flying = [nav, sub].map((el) => ({ el, from: el.getBoundingClientRect() }));
+    hero.setAttribute('data-browsing', '');
+    sub.before(nav);
+    if (focused instanceof HTMLElement && nav.contains(focused)) focused.focus({ preventScroll: true });
+    for (const { el, from } of flying) {
+      const to = el.getBoundingClientRect();
+      if (!to.width) continue;
+      play(el, [
+        { transformOrigin: 'top left', transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})` },
+        { transformOrigin: 'top left', transform: 'none' },
+      ], { duration: MS.l, easing: EASE.out });
+    }
+  };
 }

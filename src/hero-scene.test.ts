@@ -127,6 +127,29 @@ describe('the hero on the page', () => {
     expect(made.map((m) => m.month)).toEqual([11, 12]);
   });
 
+  it('the first turn moves the switcher up to the title\'s place; the title stays for screen readers only', async () => {
+    load(ukHtml);
+    mountHero(document, { lang: 'uk', now: new Date(2026, 10, 29), reducedMotion: still, make: fakeEngines().make });
+    await settle();
+    const hero = document.querySelector<HTMLElement>('.section--hero')!;
+    const nav = document.querySelector<HTMLElement>('[data-month-nav]')!;
+    const words = document.querySelector<HTMLElement>('.hero__words')!;
+    expect(hero.hasAttribute('data-browsing')).toBe(false);
+    expect(words.contains(nav)).toBe(false);
+    const next = document.querySelector<HTMLButtonElement>('[data-month-step="1"]')!;
+    next.focus();
+    next.click();
+    expect(hero.hasAttribute('data-browsing')).toBe(true);
+    expect(nav.nextElementSibling).toBe(document.querySelector('.hero__sub'));
+    expect(words.contains(nav)).toBe(true);
+    expect(document.querySelector('h1')!.textContent).toContain('щоденник руху');
+    expect(document.activeElement).toBe(next);
+    // once is enough: the next turns only change the month
+    next.click();
+    expect(nav.nextElementSibling).toBe(document.querySelector('.hero__sub'));
+    expect(document.querySelector('[data-month-name]')!.textContent).toBe('січень');
+  });
+
   it('the arrows have names for a screen reader, the month name is announced', () => {
     load(ukHtml);
     const labels = [...document.querySelectorAll('[data-month-step]')].map((b) => b.getAttribute('aria-label'));
