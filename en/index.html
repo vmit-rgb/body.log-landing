@@ -7,6 +7,8 @@
     <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f6f5f7" media="(prefers-color-scheme: light)" />
     <meta name="referrer" content="no-referrer" />
+    <!-- the kept theme and accent before the first paint (src/look.ts, THEME_SCRIPT) -->
+    <script>(function(){var d=document.documentElement,t,a;try{t=localStorage.getItem('bodylog-landing-theme');a=localStorage.getItem('bodylog-landing-accent')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(!/^(gray|orange|pink|magenta|purple|violet|blue|sky|cyan|mint|green)$/.test(a||''))a='pink';d.dataset.theme=t;d.dataset.accent=a})()</script>
     <meta name="description" content="a movement diary that adapts to your body: your exercises, your wellbeing questions, your scales. your entries stay on your phone." />
     <title>body.log | a movement diary that adapts to your body</title>
     <link rel="icon" href="/favicon.png" type="image/png" />
@@ -78,58 +80,162 @@
     <div class="columns">
       <main class="main">
         <section class="section section--hero" aria-labelledby="hero-title">
-          <h1 id="hero-title" class="hero__title">a movement diary that adapts to your body</h1>
-          <p class="t-body1">your exercises, your wellbeing questions, your scales. your AI sets it up in one conversation, and you can change anything, anytime.</p>
-          <p class="t-body1">free, no sign-up</p>
-          <a class="button-primary" href="#start">get started</a>
-          <div class="hero__screens">
-            <img class="shot hero__side" src="/screens/en/2-morning-checkin.webp" width="480" height="1030" alt="morning wellbeing screen: back pain slider, blood pressure, pulse and a note" loading="lazy" decoding="async" />
-            <img class="shot hero__main" src="/screens/en/1-dashboard.webp" width="480" height="1030" alt="body.log home screen: this week, 7-day averages with a chart, and the calendar" fetchpriority="high" decoding="async" />
-            <img class="shot hero__side" src="/screens/en/5-workout.webp" width="480" height="1030" alt="workout screen: sets with weight, a plank with a stopwatch, and “last time”" loading="lazy" decoding="async" />
+          <div class="hero__scene" data-hero-scene aria-hidden="true" hidden><canvas></canvas></div>
+          <div class="hero__words">
+            <h1 id="hero-title" class="hero__title">a movement diary that adapts to <b class="hl">your</b> body</h1>
+            <p class="t-body1 hero__sub"><b class="hl">your</b> settings, <b class="hl">your</b> exercises, <b class="hl">your</b> notes</p>
           </div>
+          <div class="hero__months" data-hero-months hidden>
+            <div class="month-nav" data-month-nav>
+              <button type="button" class="month-nav__step" data-month-step="-1" aria-label="previous month"><svg viewBox="0 0 25 25" aria-hidden="true" focusable="false"><path d="M20.1719 6.77344L8.86426 12.8457L20.1719 18.2275V21.499L4.82812 13.9365V11.9004L20.1719 3.50098V6.77344Z" fill="currentColor"/></svg></button>
+              <p class="month-nav__name" data-month-name aria-live="polite"></p>
+              <button type="button" class="month-nav__step" data-month-step="1" aria-label="next month"><svg viewBox="0 0 25 25" aria-hidden="true" focusable="false"><path d="M20.1724 11.9004V13.9365L4.82764 21.5V18.2275L16.1362 12.8457L4.82764 6.77246V3.5L20.1724 11.9004Z" fill="currentColor"/></svg></button>
+            </div>
+            <p class="t-body3 muted">a new ASCII scene in the header every month — a reminder that time keeps moving.</p>
+          </div>
+          <div class="hero__start">
+            <p class="t-body1 hero__free">free, no sign-up</p>
+            <a class="button-primary" href="#start">get started \/</a>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="cases-title">
+          <h2 id="cases-title" class="t-h4">three people — three different <b class="brand">body.log</b>s</h2>
+          <p class="t-body1">the same sections, but everyone puts them together <b class="hl">their own way</b>. the examples are made up.</p>
+          <ul class="cases" role="list">
+            <li class="case" data-case>
+              <div class="case__phone">
+                <img class="shot" src="/screens/en/p1-home.webp" width="480" height="1030" alt="home: this week — workout 3 of 4 days, movement 5 of 5; 7-day average of «knee pain» in the morning, after the workout and in the evening; calendar" data-label="home" loading="lazy" decoding="async" />
+                <img class="shot" src="/screens/en/p1-section.webp" width="480" height="1030" alt="workout «exercises from the physio»: glute bridge, knee extension with a band, single-leg stand with a 3×30 s timer and «last time», calf raises" data-label="workout" loading="lazy" decoding="async" hidden />
+              </div>
+              <h3 class="case__title">after a knee injury</h3>
+              <p class="t-body2 muted">exercises from the physio, knee pain before and after</p>
+              <button type="button" class="link-small case__next" data-case-next hidden></button>
+            </li>
+            <li class="case" data-case>
+              <div class="case__phone">
+                <img class="shot" src="/screens/en/p2-home.webp" width="480" height="1030" alt="home: this week — morning and daytime warm-up, movement; 7-day average of «neck tension» before and after the daytime warm-up; calendar" data-label="home" loading="lazy" decoding="async" />
+                <img class="shot" src="/screens/en/p2-section.webp" width="480" height="1030" alt="daytime warm-up: the «neck tension» slider and the «neck» zone picked out of four" data-label="daytime warm-up" loading="lazy" decoding="async" hidden />
+              </div>
+              <h3 class="case__title">at the laptop all day</h3>
+              <p class="t-body2 muted">neck and shoulder stretches between tasks, steps</p>
+              <button type="button" class="link-small case__next" data-case-next hidden></button>
+            </li>
+            <li class="case" data-case>
+              <div class="case__phone">
+                <img class="shot" src="/screens/en/p3-home.webp" width="480" height="1030" alt="home: this week — movement 3 of 4 days; 7-day average of «energy» in the morning and in the evening; calendar" data-label="home" loading="lazy" decoding="async" />
+                <img class="shot" src="/screens/en/p3-section.webp" width="480" height="1030" alt="morning wellbeing: «energy» and «mood» with scale labels of their own" data-label="wellbeing" loading="lazy" decoding="async" hidden />
+                <img class="shot" src="/screens/en/p3-food.webp" width="480" height="1030" alt="food: three meals a day with protein, fat and carbs" data-label="food" loading="lazy" decoding="async" hidden />
+              </div>
+              <h3 class="case__title">moving at home</h3>
+              <p class="t-body2 muted">dancing, walks, energy and mood, food</p>
+              <button type="button" class="link-small case__next" data-case-next hidden></button>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="chat-title">
+          <h2 id="chat-title" class="t-h4"><b class="hl">your</b> programme in one conversation</h2>
+          <p class="t-body1">you copy the prompt, the AI asks you questions and puts your settings together, you paste them into the app.</p>
+          <div class="ai-chat" data-ai-chat>
+            <div class="ai-chat__phone">
+              <div class="ai-chat__status" aria-hidden="true"><span>9:41</span><i>▴ ▮</i></div>
+              <div class="ai-chat__head" aria-hidden="true"><span class="ai-chat__av">✦</span><span><b>chat with AI</b><small>any AI</small></span></div>
+              <div class="ai-chat__log" tabindex="0" role="region" aria-labelledby="chat-caption" data-chat-log>
+                <ol class="ai-chat__list" role="list">
+                  <li class="msg msg--me" data-hold="900"><span class="sr-only">you: </span><span class="ai-chat__pill"><span class="ai-chat__doc" aria-hidden="true">≡</span><span>body.log prompt<small>text · 1 file</small></span></span></li>
+                  <li class="msg msg--ai" data-hold="900"><span class="sr-only">AI: </span><p>which language is easiest for you? any language works.</p></li>
+                  <li class="msg msg--me" data-hold="700"><span class="sr-only">you: </span>english</li>
+                  <li class="msg msg--ai" data-hold="3200"><span class="sr-only">AI: </span><p>this isn't medical advice, and you can change everything later. what shall we switch on?</p><pre><span class="ai-chat__h">movement</span>
+1. morning warm-up
+2. a short warm-up during the day
+3. workout: weight, reps, sets
+4. walks, cycling, swimming
+<span class="ai-chat__h">how you feel</span>
+5. wellbeing: pain, blood pressure, pulse, notes
+6. food
+<span class="ai-chat__h">small things</span>
+7. weekly goal
+8. phrases on home
+9. colour</pre></li>
+                  <li class="msg msg--me" data-hold="800"><span class="sr-only">you: </span>3, 4, 5, 7, 9</li>
+                  <li class="msg msg--ai" data-hold="1000"><span class="sr-only">AI: </span><p>anything to keep in mind: pain, injuries, surgery, limits on movement?</p></li>
+                  <li class="msg msg--me" data-hold="800"><span class="sr-only">you: </span>knee injury. my physio gave me exercises</li>
+                  <li class="msg msg--ai" data-hold="1300"><span class="sr-only">AI: </span><p>this isn't medical advice: check these things with your physio. send me the exercises as they are: a list, notes or a photo of the sheet.</p></li>
+                  <li class="msg msg--me" data-hold="1100"><span class="sr-only">you: </span>glute bridge 3×12, band knee extension 3×10, single-leg stand 3×30 s, calf raises 3×15</li>
+                  <li class="msg msg--ai" data-hold="1800"><span class="sr-only">AI: </span><p>here's the plan: workout — 4 exercises from your physio; walking; knee pain in the morning, after the workout and in the evening; swelling yes / no; goal 4 days a week; colour lavender. ok?</p></li>
+                  <li class="msg msg--me" data-hold="700"><span class="sr-only">you: </span>ok</li>
+                  <li class="msg msg--ai" data-hold="900"><span class="sr-only">AI: </span><span class="ai-chat__code"><span class="ai-chat__bar" aria-hidden="true"><span>json</span><span>⧉ copy</span></span><pre>{
+  "format": "phys-activity-profile",
+  "version": "0.1",
+  "lang": "en",
+  "theme": { "accent": "violet" },
+  "workout": { … },
+  …
+}</pre></span><p>copy the whole block and paste it into the app: “apply” on the first screen.</p></li>
+                </ol>
+              </div>
+              <div class="ai-chat__input" aria-hidden="true"><span>message</span><b>↑</b></div>
+            </div>
+            <p class="t-body3 muted" id="chat-caption">the chat is shortened. it scrolls up.</p>
+          </div>
+          <p class="t-body1">got exercises from a physiotherapist? give them to your AI, and the app will have <b class="hl">your own</b> programme <b class="emo">&lt;3</b></p>
+          <p class="t-body2 muted">no AI? the first screen has “start without AI”.</p>
         </section>
 
         <section class="section" aria-labelledby="about-title">
           <h2 id="about-title" class="t-h4">what it's for</h2>
           <p class="t-body1"><b class="brand">body.log</b> isn't made for one person or one programme. some people add exercises from their physiotherapist and watch how their body responds. some sit at a computer all day and stretch their neck and back between tasks. and some just move at home at their own pace — no gym, no chasing records.</p>
-          <p class="t-body1">it works because everything can be set up: which exercises, which wellbeing questions, what to count and when. so one app fits different bodies, different programmes and different days.</p>
+          <p class="t-body1">it works because <b class="hl">everything can be set up</b>: which exercises, which wellbeing questions, what to count and when. so one app fits different bodies, different programmes and different days.</p>
 
           <div class="features">
             <details class="feature" open data-accordion>
               <summary class="feature__trigger">
                 <span class="feature__row"><span class="feature__title">built around you, not the other way round</span><span class="icon-pm icon-pm--big" aria-hidden="true"></span></span>
-                <span class="feature__meta t-body1">your exercises, your wellbeing questions, your scales and goals</span>
+                <span class="feature__meta t-body1">exercises from your physio, a stiff neck after a day at the laptop, or just steps — the app adjusts to <b class="hl">your</b> case</span>
               </summary>
               <div class="feature__body feature__body--stack">
                 <div class="feature__text t-body2">
+                  <p>a few examples:</p>
                   <ul class="bullets">
-                    <li>morning warm-up levels,</li>
-                    <li>daytime warm-up zones,</li>
-                    <li>workouts,</li>
-                    <li>exercise groups,</li>
-                    <li>movement in km, minutes or steps.</li>
+                    <li>a morning warm-up on three levels: «minimum» for a bad day, «full», «when it hurts».</li>
+                    <li>a daytime warm-up by zones: neck, shoulders, lower back — you pick what's gone stiff.</li>
+                    <li>workouts with sets and weight, and what you did last time right beside them.</li>
+                    <li>movement in steps, km or minutes: walking, running, dancing.</li>
+                    <li>food — only if you want it: what and when you eat, and if you want, protein, fat and carbs. calories are counted for you.</li>
                   </ul>
-                  <p>food: what and when you eat, and if you want, protein, fat and carbs. calories are counted for you.</p>
-                  <p>wellbeing questions for any moment of the day:</p>
-                  <ul class="bullets">
-                    <li>sliders with your own labels,</li>
-                    <li>yes / no,</li>
-                    <li>numbers,</li>
-                    <li>notes.</li>
-                    <li>a weekly goal.</li>
-                  </ul>
-                  <p>11 colours, your own encouraging phrases.</p>
-                  <p>change it anytime — the settings are flexible enough for that.</p>
+                  <p><b class="hl">the wellbeing questions are yours</b>: «knee pain», «energy», «neck tension» — sliders with <b class="hl">your own</b> labels, yes / no, numbers, notes. and you choose when to ask: in the morning, after the warm-up, in the evening.</p>
+                  <p>and the rest: a weekly goal, 11 colours, your own encouraging phrases. change anything anytime — your entries stay.</p>
+                  <p>here's what it looks like inside:</p>
                 </div>
                 <div class="shots shots--settings">
                   <div class="settings-scroll">
                     <p class="t-body3 muted settings-scroll__caption" id="settings-scroll-caption">the screen scrolls: all the settings are inside</p>
                     <div class="settings-scroll__frame">
                       <div class="settings-scroll__screen" tabindex="0" role="region" aria-labelledby="settings-scroll-caption">
-                        <img src="/screens/en/9-settings-scroll.webp" width="440" height="6186" alt="all body.log settings: wellbeing with the «back pain» slider and when to ask, morning warm-up, accent colour, accessibility" loading="lazy" decoding="async" />
+                        <img src="/screens/en/p1-settings-scroll.webp" width="440" height="4647" alt="all the settings of «after a knee injury»: wellbeing with the «knee pain» slider and when to ask, the workout with the physio's exercises, accent colour, accessibility" loading="lazy" decoding="async" />
                       </div>
                     </div>
                   </div>
+                </div>
+              </div>
+              <div class="look" data-look hidden>
+                <p class="t-body2">the colour is <b class="hl">yours</b> too. have a tap:</p>
+                <div class="look__row">
+                  <div class="look__swatches" role="group" aria-label="accent colour">
+                    <button type="button" class="look__swatch" data-accent-pick="gray" aria-label="grey" aria-pressed="false" style="--sw: var(--rgb-gray)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="orange" aria-label="orange" aria-pressed="false" style="--sw: var(--rgb-orange)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="pink" aria-label="pink" aria-pressed="false" style="--sw: var(--rgb-pink)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="magenta" aria-label="magenta" aria-pressed="false" style="--sw: var(--rgb-magenta)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="purple" aria-label="purple" aria-pressed="false" style="--sw: var(--rgb-purple)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="violet" aria-label="lavender" aria-pressed="false" style="--sw: var(--rgb-violet)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="blue" aria-label="blue" aria-pressed="false" style="--sw: var(--rgb-blue)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="sky" aria-label="light blue" aria-pressed="false" style="--sw: var(--rgb-sky)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="cyan" aria-label="turquoise" aria-pressed="false" style="--sw: var(--rgb-cyan)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="mint" aria-label="mint" aria-pressed="false" style="--sw: var(--rgb-mint)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="green" aria-label="green" aria-pressed="false" style="--sw: var(--rgb-green)"></button>
+                  </div>
+                  <button type="button" class="look__theme" data-theme-toggle aria-label="light theme"></button>
                 </div>
               </div>
             </details>
@@ -152,25 +258,8 @@
 
             <details class="feature" data-accordion>
               <summary class="feature__trigger">
-                <span class="feature__row"><span class="feature__title">your programme in one conversation</span><span class="icon-pm icon-pm--big" aria-hidden="true"></span></span>
-                <span class="feature__meta t-body1">your AI sets it up. or start without AI, with examples</span>
-              </summary>
-              <div class="feature__body">
-                <div class="feature__text t-body2">
-                  <p>copy the prompt -> the AI asks you questions and puts your settings together -> paste them into the app.</p>
-                  <p>got exercises from a physiotherapist? give them to your AI, and the app will have your own programme <b class="emo">&lt;3</b></p>
-                </div>
-                <div class="shots">
-                  <img class="shot shot--pair" src="/screens/en/3-morning-warmup.webp" width="480" height="1030" alt="morning warm-up with levels: minimum, full, when it hurts" loading="lazy" decoding="async" />
-                  <img class="shot shot--pair" src="/screens/en/4-daytime-warmup.webp" width="480" height="1030" alt="daytime warm-up: a numbness slider and a choice of zone" loading="lazy" decoding="async" />
-                </div>
-              </div>
-            </details>
-
-            <details class="feature" data-accordion>
-              <summary class="feature__trigger">
                 <span class="feature__row"><span class="feature__title">changes at a glance</span><span class="icon-pm icon-pm--big" aria-hidden="true"></span></span>
-                <span class="feature__meta t-body1">calendar, averages, search, a PDF for your doctor</span>
+                <span class="feature__meta t-body1">calendar, averages, search, PDF export</span>
               </summary>
               <div class="feature__body">
                 <div class="feature__text t-body2">
@@ -218,7 +307,7 @@
                 <div class="feature__text t-body2">
                   <p>anything you can do with a long press also works with a normal tap. you can make tap targets and text bigger, mirror the bottom bar for your other hand, turn off animations, haptics and sound, and make messages stay until you close them. there's a light theme for outdoors.</p>
                   <p>once Olesia's hands were full, so she started and stopped the stopwatch with her nose — it works.</p>
-                  <p>it hasn't been tested by people with disabilities yet — if something is awkward, let us know. your feedback really matters.</p>
+                  <p>it hasn't been tested by people with disabilities yet — <b class="hl">if something is awkward, let us know. your feedback really matters</b>.</p>
                 </div>
                 <div class="shots">
                   <div class="crop crop--accessibility crop--accessibility-en">
@@ -228,8 +317,6 @@
               </div>
             </details>
           </div>
-
-          <p class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">plus a new ASCII scene in the header every month <b class="emo">:3</b></span></p>
         </section>
 
         <section class="section" aria-labelledby="warnings-title">
@@ -241,7 +328,7 @@
               <li class="list__row"><span class="marker marker--warn" aria-label="important">[!]</span><span class="t-body2">counting food helps some people and harms others. the “food” section is on only if you want it, with no norms or grades.</span></li>
               <li class="list__row"><span class="marker marker--accent" aria-label="about links">[*]</span><span class="t-body2">links to videos and explanations come from the AI, and it can get things wrong. they're marked with *, so check them.</span></li>
               <li class="list__row"><span class="marker marker--muted" aria-label="for your information">[i]</span><span class="t-body2">your entries live on one phone: save a backup so you don't lose them.</span></li>
-              <li class="list__row"><span class="marker marker--muted" aria-label="for your information">[i]</span><span class="t-body2">no syncing with watches or fitness trackers: you log everything by hand.</span></li>
+              <li class="list__row"><span class="marker marker--muted" aria-label="for your information">[i]</span><span class="t-body2">on android there's no syncing with watches or fitness trackers: you log everything by hand. on an iphone you can connect steps and km from Health.</span></li>
               <li class="list__row"><span class="marker marker--muted" aria-label="for your information">[i]</span><span class="t-body2">no notifications, no reminders: open it whenever you want.</span></li>
               <li class="list__row"><span class="marker marker--muted" aria-label="for your information">[i]</span><span class="t-body2">this is a beta made by just the two of us — Olesia and Nytka / AI — so things may break. if you notice something, tell us in the feedback form.</span></li>
             </ul>
@@ -308,7 +395,7 @@
           </details>
           <details class="faq" data-accordion>
             <summary class="faq__trigger"><span class="faq__question">what devices does it work on?</span><span class="icon-pm" aria-hidden="true"></span></summary>
-            <div class="faq__body t-body2"><p>the app is made for phones. on android, install it from Chrome (Firefox should work too, and on Samsung phones, Samsung Internet as well); on iphone, from Safari (newer iphones also work with Chrome, Firefox or Edge). on a computer it opens in a browser tab: you can look around, but your entries disappear as soon as you close the tab.</p></div>
+            <div class="faq__body t-body2"><p>the app is made for phones. on android, install it from <b class="hl">Chrome</b> (Firefox should work too, and on Samsung phones, Samsung Internet as well); on iphone, from <b class="hl">Safari</b> (newer iphones also work with Chrome, Firefox or Edge). on a computer it opens in a browser tab: you can look around, but your entries disappear as soon as you close the tab.</p></div>
           </details>
           <details class="faq" data-accordion>
             <summary class="faq__trigger"><span class="faq__question">what about privacy in the AI conversation?</span><span class="icon-pm" aria-hidden="true"></span></summary>
@@ -320,7 +407,7 @@
           </details>
           <details class="faq" data-accordion>
             <summary class="faq__trigger"><span class="faq__question">what if the app doesn't accept the settings from AI?</span><span class="icon-pm" aria-hidden="true"></span></summary>
-            <div class="faq__body t-body2"><p>tap “copy for AI” and paste it into the same chat — the AI will fix it. then paste its new answer. if only a few fields couldn't be read, you can tap “continue without it”. the app doesn't accept settings in russian.</p></div>
+            <div class="faq__body t-body2"><p>tap “copy for AI” and paste it into the same chat — the AI will fix it. then paste its new answer. if only a few fields couldn't be read, you can tap “continue without it”. <b class="hl">the app doesn't accept settings in russian</b>.</p></div>
           </details>
           <details class="faq" data-accordion>
             <summary class="faq__trigger"><span class="faq__question">what if I don't use AI?</span><span class="icon-pm" aria-hidden="true"></span></summary>
@@ -370,14 +457,9 @@
             <ul class="list faq__body" role="list">
               <li class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">Nytka currently runs on Claude (Anthropic). but her memory isn't in the chat: instructions, decisions, project briefs and notes after every session are kept in files on Google Drive. each new conversation reads them and picks up where the last one left off.</span></li>
               <li class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">so the system isn't tied to one AI: it's designed so you can move to another one just by giving it these files.</span></li>
-              <li class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">two skills helped along the way: <b>neethanwu</b>'s <a class="link-inline" href="https://github.com/neethanwu/ascii-art" target="_blank" rel="noopener noreferrer" data-external>ascii-art</a> for the ASCII animations and <a class="link-inline" href="https://github.com/unclebob/ub-mode" target="_blank" rel="noopener noreferrer" data-external>ub-mode</a> by <b>Robert C. Martin (Uncle Bob)</b> for clean code. huge thanks to the authors!</span></li>
+              <li class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">two skills helped along the way: <b class="hl">neethanwu</b>'s <a class="link-inline" href="https://github.com/neethanwu/ascii-art" target="_blank" rel="noopener noreferrer" data-external>ascii-art</a> for the ASCII animations and <a class="link-inline" href="https://github.com/unclebob/ub-mode" target="_blank" rel="noopener noreferrer" data-external>ub-mode</a> by <b class="hl">Robert C. Martin (Uncle Bob)</b> for clean code. huge thanks to the authors!</span></li>
             </ul>
           </details>
-          <div class="author-links">
-            <a class="link-small" href="https://www.linkedin.com/in/kishtanovao/" target="_blank" rel="noopener noreferrer" data-author-link>LinkedIn</a>
-            <a class="link-small" href="https://www.behance.net/7c29d01a" target="_blank" rel="noopener noreferrer" data-author-link>Behance</a>
-            <a class="link-small" href="https://github.com/vmit-rgb/body.log" target="_blank" rel="noopener noreferrer" data-author-link>code on GitHub</a>
-          </div>
         </section>
       </main>
 
@@ -394,6 +476,11 @@
     <footer class="footer t-body3">
       <p class="muted">body.log <span class="sep" aria-hidden="true">|</span> beta 1.3.0</p>
       <p class="muted">© 2026 (Olesia + Nytka / AI)</p>
+      <nav class="author-links" aria-label="the authors' links">
+        <a class="link-small" href="https://www.linkedin.com/in/kishtanovao/" target="_blank" rel="noopener noreferrer" data-author-link>LinkedIn</a>
+        <a class="link-small" href="https://www.behance.net/7c29d01a" target="_blank" rel="noopener noreferrer" data-author-link>Behance</a>
+        <a class="link-small" href="https://github.com/vmit-rgb/body.log" target="_blank" rel="noopener noreferrer" data-author-link>code on GitHub</a>
+      </nav>
     </footer>
 
     <button type="button" class="to-top" aria-label="back to top" hidden><svg class="to-top__icon" viewBox="0 0 25 25" aria-hidden="true" focusable="false"><path d="M11.5567 6.98574C12.1436 6.50665 13.0098 6.54052 13.557 7.08795L21.5623 15.0973C22.1459 15.6812 22.1459 16.6284 21.5623 17.2123C20.9787 17.7962 20.032 17.7962 19.4484 17.2123L12.5 10.2604L5.5516 17.2123C4.96802 17.7962 4.02125 17.7962 3.43768 17.2123C2.85411 16.6284 2.85411 15.6812 3.43768 15.0973L11.443 7.08795L11.5567 6.98574Z" fill="currentColor"/></svg></button>

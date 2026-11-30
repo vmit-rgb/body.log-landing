@@ -5,7 +5,7 @@
  * turn into a soft haze. Blocks that already had a tint (features, cards,
  * the console, the QR card) keep it over the panel.
  */
-.top,
+.top::before,
 .section,
 .phone-card,
 .footer {
@@ -19,6 +19,23 @@
 .toast {
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
+}
+
+/*
+ * the header's glass lies behind as a layer of its own: the hero's scene comes
+ * over it but under the header's text (Olesia, 2026-11-30)
+ */
+.top {
+  position: relative;
+}
+.top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.top > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* the blocks that had no box get some room inside their glass */

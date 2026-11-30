@@ -11,9 +11,17 @@ function seeded(seed = 1): () => number {
 }
 
 describe('«Політ символів» on the landing', () => {
-  it('uses the big glyphs: 11 / 15 / 22 px, slow far, fast near', () => {
-    expect(PLANES.map((p) => p.size)).toEqual([11, 15, 22]);
-    expect(PLANES.map((p) => p.speed)).toEqual([16, 34, 70]);
+  it('is the app’s small version: 9 px glyphs on every plane, slow far, fast near', () => {
+    expect(PLANES.map((p) => p.size)).toEqual([9, 9, 9]);
+    expect(PLANES.map((p) => p.speed)).toEqual([14, 30, 58]);
+  });
+
+  it('gives each run a brightness within its plane’s range', () => {
+    for (const run of populate(390, 844, seeded(5))) {
+      const [low, high] = PLANES[run.p]!.alpha;
+      expect(run.alpha).toBeGreaterThanOrEqual(low);
+      expect(run.alpha).toBeLessThanOrEqual(high);
+    }
   });
 
   it('fills a phone screen by each plane’s density', () => {
@@ -23,9 +31,9 @@ describe('«Політ символів» on the landing', () => {
     });
   });
 
-  it('keeps every run on a row inside the screen, rows 1.5 em apart', () => {
+  it('keeps every run on a row inside the screen, rows 1.05 em apart as in the hero scenes', () => {
     for (const run of populate(390, 844, seeded(7))) {
-      expect(run.lh).toBe(Math.round(PLANES[run.p]!.size * 1.5));
+      expect(run.lh).toBeCloseTo(PLANES[run.p]!.size * 1.05);
       expect(run.y).toBeLessThan(844);
     }
   });

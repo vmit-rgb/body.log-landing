@@ -7,6 +7,8 @@
     <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f6f5f7" media="(prefers-color-scheme: light)" />
     <meta name="referrer" content="no-referrer" />
+    <!-- the kept theme and accent before the first paint (src/look.ts, THEME_SCRIPT) -->
+    <script>(function(){var d=document.documentElement,t,a;try{t=localStorage.getItem('bodylog-landing-theme');a=localStorage.getItem('bodylog-landing-accent')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(!/^(gray|orange|pink|magenta|purple|violet|blue|sky|cyan|mint|green)$/.test(a||''))a='pink';d.dataset.theme=t;d.dataset.accent=a})()</script>
     <meta name="description" content="щоденник руху, який підлаштовується під твоє тіло: твої вправи, твої питання про самопочуття, твої шкали. записи лишаються тільки на твоєму телефоні." />
     <title>body.log | щоденник руху, який підлаштовується під твоє тіло</title>
     <link rel="icon" href="/favicon.png" type="image/png" />
@@ -78,58 +80,162 @@
     <div class="columns">
       <main class="main">
         <section class="section section--hero" aria-labelledby="hero-title">
-          <h1 id="hero-title" class="hero__title">щоденник руху, який підлаштовується під твоє тіло</h1>
-          <p class="t-body1">твої вправи, твої питання про самопочуття, твої шкали. налаштовує твій ШІ за одну розмову, а змінити можна все й будь-коли.</p>
-          <p class="t-body1">безкоштовно, без реєстрації</p>
-          <a class="button-primary" href="#start">як почати</a>
-          <div class="hero__screens">
-            <img class="shot hero__side" src="/screens/2-morning-checkin.webp" width="480" height="1030" alt="екран самопочуття зранку: повзунок болю в спині, тиск, пульс і нотатка" loading="lazy" decoding="async" />
-            <img class="shot hero__main" src="/screens/1-dashboard.webp" width="480" height="1030" alt="головний екран body.log: цей тиждень, середнє за 7 днів із графіком і календар" fetchpriority="high" decoding="async" />
-            <img class="shot hero__side" src="/screens/5-workout.webp" width="480" height="1030" alt="екран тренування: підходи з вагою, планка із секундоміром і «минулого разу»" loading="lazy" decoding="async" />
+          <div class="hero__scene" data-hero-scene aria-hidden="true" hidden><canvas></canvas></div>
+          <div class="hero__words">
+            <h1 id="hero-title" class="hero__title">щоденник руху, який підлаштовується під <b class="hl">твоє</b> тіло</h1>
+            <p class="t-body1 hero__sub"><b class="hl">твої</b> налаштування, <b class="hl">твої</b> вправи, <b class="hl">твої</b> нотатки</p>
           </div>
+          <div class="hero__months" data-hero-months hidden>
+            <div class="month-nav" data-month-nav>
+              <button type="button" class="month-nav__step" data-month-step="-1" aria-label="попередній місяць"><svg viewBox="0 0 25 25" aria-hidden="true" focusable="false"><path d="M20.1719 6.77344L8.86426 12.8457L20.1719 18.2275V21.499L4.82812 13.9365V11.9004L20.1719 3.50098V6.77344Z" fill="currentColor"/></svg></button>
+              <p class="month-nav__name" data-month-name aria-live="polite"></p>
+              <button type="button" class="month-nav__step" data-month-step="1" aria-label="наступний місяць"><svg viewBox="0 0 25 25" aria-hidden="true" focusable="false"><path d="M20.1724 11.9004V13.9365L4.82764 21.5V18.2275L16.1362 12.8457L4.82764 6.77246V3.5L20.1724 11.9004Z" fill="currentColor"/></svg></button>
+            </div>
+            <p class="t-body3 muted">щомісяця в шапці нова ASCII-сцена — нагадує про плинність часу.</p>
+          </div>
+          <div class="hero__start">
+            <p class="t-body1 hero__free">безкоштовно, без реєстрації</p>
+            <a class="button-primary" href="#start">як почати \/</a>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="cases-title">
+          <h2 id="cases-title" class="t-h4">три людини — три різні <b class="brand">body.log</b></h2>
+          <p class="t-body1">ті самі розділи, але кожна людина складає їх <b class="hl">під себе</b>. приклади вигадані.</p>
+          <ul class="cases" role="list">
+            <li class="case" data-case>
+              <div class="case__phone">
+                <img class="shot" src="/screens/p1-home.webp" width="480" height="1030" alt="головна: цей тиждень — тренування 3 з 4 днів, рух 5 з 5; середнє за 7 днів «біль у коліні» зранку, після тренування й ввечері; календар" data-label="головну" loading="lazy" decoding="async" />
+                <img class="shot" src="/screens/p1-section.webp" width="480" height="1030" alt="тренування «вправи від фізіотерапевта»: сідничний місток, розгинання коліна з резинкою, стійка на одній нозі з таймером 3×30 с і «минулого разу», підйоми на носки" data-label="тренування" loading="lazy" decoding="async" hidden />
+              </div>
+              <h3 class="case__title">після травми коліна</h3>
+              <p class="t-body2 muted">вправи від фізіотерапевта, біль у коліні до й після</p>
+              <button type="button" class="link-small case__next" data-case-next hidden></button>
+            </li>
+            <li class="case" data-case>
+              <div class="case__phone">
+                <img class="shot" src="/screens/p2-home.webp" width="480" height="1030" alt="головна: цей тиждень — ранкова й денна розминка, рух; середнє за 7 днів «напруга в шиї» до й після денної розминки; календар" data-label="головну" loading="lazy" decoding="async" />
+                <img class="shot" src="/screens/p2-section.webp" width="480" height="1030" alt="денна розминка: повзунок «напруга в шиї» і вибрана зона «шия» з чотирьох" data-label="денну розминку" loading="lazy" decoding="async" hidden />
+              </div>
+              <h3 class="case__title">весь день за ноутбуком</h3>
+              <p class="t-body2 muted">розминка шиї й плечей між задачами, кроки</p>
+              <button type="button" class="link-small case__next" data-case-next hidden></button>
+            </li>
+            <li class="case" data-case>
+              <div class="case__phone">
+                <img class="shot" src="/screens/p3-home.webp" width="480" height="1030" alt="головна: цей тиждень — рух 3 з 4 днів; середнє за 7 днів «енергія» зранку й ввечері; календар" data-label="головну" loading="lazy" decoding="async" />
+                <img class="shot" src="/screens/p3-section.webp" width="480" height="1030" alt="самопочуття зранку: «енергія» з власними підписами «0 — лежу пластом, 10 — гори зверну» і «настрій»" data-label="самопочуття" loading="lazy" decoding="async" hidden />
+                <img class="shot" src="/screens/p3-food.webp" width="480" height="1030" alt="їжа: три прийоми за день з білками, жирами й вуглеводами" data-label="їжу" loading="lazy" decoding="async" hidden />
+              </div>
+              <h3 class="case__title">рухаюсь удома</h3>
+              <p class="t-body2 muted">танці, прогулянки, енергія й настрій, їжа</p>
+              <button type="button" class="link-small case__next" data-case-next hidden></button>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="chat-title">
+          <h2 id="chat-title" class="t-h4"><b class="hl">твоя</b> програма за одну розмову</h2>
+          <p class="t-body1">копіюєш промпт, ШІ розпитує тебе й складає налаштування, вставляєш їх у застосунок.</p>
+          <div class="ai-chat" data-ai-chat>
+            <div class="ai-chat__phone">
+              <div class="ai-chat__status" aria-hidden="true"><span>9:41</span><i>▴ ▮</i></div>
+              <div class="ai-chat__head" aria-hidden="true"><span class="ai-chat__av">✦</span><span><b>чат зі ШІ</b><small>будь-який ШІ</small></span></div>
+              <div class="ai-chat__log" tabindex="0" role="region" aria-labelledby="chat-caption" data-chat-log>
+                <ol class="ai-chat__list" role="list">
+                  <li class="msg msg--me" data-hold="900"><span class="sr-only">ти: </span><span class="ai-chat__pill"><span class="ai-chat__doc" aria-hidden="true">≡</span><span>промпт body.log<small>текст · 1 файл</small></span></span></li>
+                  <li class="msg msg--ai" data-hold="900"><span class="sr-only">ШІ: </span><p>якою мовою тобі зручно спілкуватися? будь-якою.</p></li>
+                  <li class="msg msg--me" data-hold="700"><span class="sr-only">ти: </span>українською</li>
+                  <li class="msg msg--ai" data-hold="3200"><span class="sr-only">ШІ: </span><p>це не медична порада, і все можна змінити потім. що вмикаємо?</p><pre><span class="ai-chat__h">рух</span>
+1. ранкова розминка
+2. коротка розминка вдень
+3. тренування: вага, повторення, підходи
+4. прогулянки, велосипед, плавання
+<span class="ai-chat__h">стан</span>
+5. самопочуття: біль, тиск, пульс, нотатки
+6. їжа
+<span class="ai-chat__h">дрібниці</span>
+7. тижнева ціль
+8. фрази на головній
+9. колір</pre></li>
+                  <li class="msg msg--me" data-hold="800"><span class="sr-only">ти: </span>3, 4, 5, 7, 9</li>
+                  <li class="msg msg--ai" data-hold="1000"><span class="sr-only">ШІ: </span><p>чи врахувати щось: біль, травми, операції, обмеження руху?</p></li>
+                  <li class="msg msg--me" data-hold="800"><span class="sr-only">ти: </span>травма коліна. фізіотерапевт дав вправи</li>
+                  <li class="msg msg--ai" data-hold="1300"><span class="sr-only">ШІ: </span><p>це не медична порада: такі речі узгоджуй з фізіотерапевтом. надішли його вправи як є: списком, нотатками чи фото аркуша.</p></li>
+                  <li class="msg msg--me" data-hold="1100"><span class="sr-only">ти: </span>сідничний місток 3×12, розгинання коліна з резинкою 3×10, стійка на одній нозі 3×30 с, підйоми на носки 3×15</li>
+                  <li class="msg msg--ai" data-hold="1800"><span class="sr-only">ШІ: </span><p>ось що буде: тренування — 4 вправи від фізіотерапевта; ходьба; біль у коліні зранку, після тренування й ввечері; набряк так / ні; ціль 4 дні на тиждень; колір лавандовий. так?</p></li>
+                  <li class="msg msg--me" data-hold="700"><span class="sr-only">ти: </span>так</li>
+                  <li class="msg msg--ai" data-hold="900"><span class="sr-only">ШІ: </span><span class="ai-chat__code"><span class="ai-chat__bar" aria-hidden="true"><span>json</span><span>⧉ скопіювати</span></span><pre>{
+  "format": "phys-activity-profile",
+  "version": "0.1",
+  "lang": "uk",
+  "theme": { "accent": "violet" },
+  "workout": { … },
+  …
+}</pre></span><p>скопіюй увесь блок і встав у застосунок: «застосувати» на першому екрані.</p></li>
+                </ol>
+              </div>
+              <div class="ai-chat__input" aria-hidden="true"><span>повідомлення</span><b>↑</b></div>
+            </div>
+            <p class="t-body3 muted" id="chat-caption">розмова скорочена. чат гортається вгору.</p>
+          </div>
+          <p class="t-body1">маєш вправи від фізіотерапевта? передай їх ШІ — і в застосунку буде саме <b class="hl">твоя</b> програма <b class="emo">&lt;3</b></p>
+          <p class="t-body2 muted">немає ШІ? на першому екрані є «почати без ШІ».</p>
         </section>
 
         <section class="section" aria-labelledby="about-title">
           <h2 id="about-title" class="t-h4">що це і навіщо</h2>
           <p class="t-body1"><b class="brand">body.log</b> не зроблено під одну людину чи одну програму. хтось вносить вправи від фізіотерапевта й дивиться, як тіло на них відповідає. хтось цілий день сидить за компʼютером і між задачами розминає шию й спину. а хтось просто рухається вдома у своєму темпі — без спортзалу й без рекордів.</p>
-          <p class="t-body1">це працює, бо налаштовується все: які вправи, які питання про самопочуття, що й коли рахувати. тож один застосунок складається під різні тіла, різні програми й різні дні.</p>
+          <p class="t-body1">це працює, бо <b class="hl">налаштовується все</b>: які вправи, які питання про самопочуття, що й коли рахувати. тож один застосунок складається під різні тіла, різні програми й різні дні.</p>
 
           <div class="features">
             <details class="feature" open data-accordion>
               <summary class="feature__trigger">
                 <span class="feature__row"><span class="feature__title">під тебе, а не навпаки</span><span class="icon-pm icon-pm--big" aria-hidden="true"></span></span>
-                <span class="feature__meta t-body1">твої вправи, твої питання про самопочуття, твої шкали й цілі</span>
+                <span class="feature__meta t-body1">вправи від фізіотерапевта, шия після дня за ноутом чи просто кроки — застосунок налаштовується під <b class="hl">твій</b> випадок</span>
               </summary>
               <div class="feature__body feature__body--stack">
                 <div class="feature__text t-body2">
+                  <p>кілька прикладів:</p>
                   <ul class="bullets">
-                    <li>рівні ранкової розминки,</li>
-                    <li>зони денної,</li>
-                    <li>тренування,</li>
-                    <li>групи вправ,</li>
-                    <li>рух у км, хвилинах чи кроках.</li>
+                    <li>ранкова розминка на три рівні: «мінімум» на поганий день, «повна», «коли болить».</li>
+                    <li>денна розминка по зонах: шия, плечі, поперек — обираєш, що затерпло.</li>
+                    <li>тренування з підходами й вагою, а поруч — що було минулого разу.</li>
+                    <li>рух у кроках, км чи хвилинах: ходьба, біг, танці.</li>
+                    <li>їжа — тільки якщо хочеш: що й коли їси, а за бажанням — білки, жири й вуглеводи. калорії рахуються самі.</li>
                   </ul>
-                  <p>їжа: що й коли їси, а за бажанням — білки, жири й вуглеводи. калорії рахуються самі.</p>
-                  <p>питання про самопочуття на кожен момент дня:</p>
-                  <ul class="bullets">
-                    <li>повзунки з твоїми підписами,</li>
-                    <li>так / ні,</li>
-                    <li>числа,</li>
-                    <li>нотатки.</li>
-                    <li>тижнева ціль.</li>
-                  </ul>
-                  <p>11 кольорів, твої підбадьорливі фрази.</p>
-                  <p>змінити можна будь-коли — гнучкі налаштування це дозволяють.</p>
+                  <p><b class="hl">питання про самопочуття твої</b>: «біль у коліні», «енергія», «напруга в шиї» — повзунки з <b class="hl">твоїми</b> підписами, так / ні, числа, нотатки. і обираєш, коли питати: зранку, після розминки, ввечері.</p>
+                  <p>і решта: тижнева ціль, 11 кольорів, свої підбадьорливі фрази. змінити можна будь-коли — записи не губляться.</p>
+                  <p>а ось як це виглядає всередині:</p>
                 </div>
                 <div class="shots shots--settings">
                   <div class="settings-scroll">
                     <p class="t-body3 muted settings-scroll__caption" id="settings-scroll-caption">екран гортається: усередині всі налаштування</p>
                     <div class="settings-scroll__frame">
                       <div class="settings-scroll__screen" tabindex="0" role="region" aria-labelledby="settings-scroll-caption">
-                        <img src="/screens/9-settings-scroll.webp" width="440" height="6148" alt="усі налаштування body.log: самопочуття з повзунком «біль у спині» і коли питати, ранкова розминка, акцентний колір, доступність" loading="lazy" decoding="async" />
+                        <img src="/screens/p1-settings-scroll.webp" width="440" height="4585" alt="усі налаштування кейса «після травми коліна»: самопочуття з повзунком «біль у коліні» і коли питати, тренування з вправами від фізіотерапевта, акцентний колір, доступність" loading="lazy" decoding="async" />
                       </div>
                     </div>
                   </div>
+                </div>
+              </div>
+              <div class="look" data-look hidden>
+                <p class="t-body2">а колір теж <b class="hl">твій</b>. потицяй:</p>
+                <div class="look__row">
+                  <div class="look__swatches" role="group" aria-label="акцентний колір">
+                    <button type="button" class="look__swatch" data-accent-pick="gray" aria-label="сірий" aria-pressed="false" style="--sw: var(--rgb-gray)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="orange" aria-label="помаранчевий" aria-pressed="false" style="--sw: var(--rgb-orange)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="pink" aria-label="рожевий" aria-pressed="false" style="--sw: var(--rgb-pink)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="magenta" aria-label="пурпуровий" aria-pressed="false" style="--sw: var(--rgb-magenta)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="purple" aria-label="фіолетовий" aria-pressed="false" style="--sw: var(--rgb-purple)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="violet" aria-label="лавандовий" aria-pressed="false" style="--sw: var(--rgb-violet)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="blue" aria-label="синій" aria-pressed="false" style="--sw: var(--rgb-blue)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="sky" aria-label="блакитний" aria-pressed="false" style="--sw: var(--rgb-sky)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="cyan" aria-label="бірюзовий" aria-pressed="false" style="--sw: var(--rgb-cyan)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="mint" aria-label="мʼятний" aria-pressed="false" style="--sw: var(--rgb-mint)"></button>
+                    <button type="button" class="look__swatch" data-accent-pick="green" aria-label="зелений" aria-pressed="false" style="--sw: var(--rgb-green)"></button>
+                  </div>
+                  <button type="button" class="look__theme" data-theme-toggle aria-label="світла тема"></button>
                 </div>
               </div>
             </details>
@@ -152,25 +258,8 @@
 
             <details class="feature" data-accordion>
               <summary class="feature__trigger">
-                <span class="feature__row"><span class="feature__title">твоя програма за одну розмову</span><span class="icon-pm icon-pm--big" aria-hidden="true"></span></span>
-                <span class="feature__meta t-body1">налаштовує твій ШІ. або почни без ШІ, на прикладах</span>
-              </summary>
-              <div class="feature__body">
-                <div class="feature__text t-body2">
-                  <p>скопіюй промпт -> ШІ розпитає тебе й складе налаштування -> встав їх у застосунок.</p>
-                  <p>маєш вправи від фізіотерапевта? передай їх ШІ — і в застосунку буде саме твоя програма <b class="emo">&lt;3</b>.</p>
-                </div>
-                <div class="shots">
-                  <img class="shot shot--pair" src="/screens/3-morning-warmup.webp" width="480" height="1030" alt="ранкова розминка з рівнями: мінімум, повна, коли болить" loading="lazy" decoding="async" />
-                  <img class="shot shot--pair" src="/screens/4-daytime-warmup.webp" width="480" height="1030" alt="денна розминка: повзунок затерплості й вибір зони" loading="lazy" decoding="async" />
-                </div>
-              </div>
-            </details>
-
-            <details class="feature" data-accordion>
-              <summary class="feature__trigger">
                 <span class="feature__row"><span class="feature__title">зміни перед очима</span><span class="icon-pm icon-pm--big" aria-hidden="true"></span></span>
-                <span class="feature__meta t-body1">календар, середнє, пошук, PDF для лікаря</span>
+                <span class="feature__meta t-body1">календар, середнє, пошук, експорт PDF</span>
               </summary>
               <div class="feature__body">
                 <div class="feature__text t-body2">
@@ -218,7 +307,7 @@
                 <div class="feature__text t-body2">
                   <p>усе, що робиться затисканням, можна зробити й звичайним натисканням. можна збільшити зони натискання й текст, віддзеркалити нижню панель під іншу руку, вимкнути анімації, тактильний відгук і звук, а повідомлення — зробити такими, що не зникають самі. є світла тема для вулиці.</p>
                   <p>якось були зайняті руки, тож секундомір запускала й зупиняла носом — працює.</p>
-                  <p>люди з інвалідністю ще не тестували — якщо щось незручно, напиши, відгуки дуже цінні.</p>
+                  <p>люди з інвалідністю ще не тестували — <b class="hl">якщо щось незручно, напиши, відгуки дуже цінні</b>.</p>
                 </div>
                 <div class="shots">
                   <div class="crop crop--accessibility">
@@ -228,8 +317,6 @@
               </div>
             </details>
           </div>
-
-          <p class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">а ще щомісяця в шапці нова ASCII-сцена <b class="emo">:3</b></span></p>
         </section>
 
         <section class="section" aria-labelledby="warnings-title">
@@ -241,7 +328,7 @@
               <li class="list__row"><span class="marker marker--warn" aria-label="важливо">[!]</span><span class="t-body2">підрахунок їжі комусь допомагає, а комусь шкодить. секція «їжа» вмикається тільки за бажанням, без норм і оцінок.</span></li>
               <li class="list__row"><span class="marker marker--accent" aria-label="про посилання">[*]</span><span class="t-body2">посилання на відео й пояснення дає ШІ, він може помилитися. вони позначені *, перевір їх.</span></li>
               <li class="list__row"><span class="marker marker--muted" aria-label="до відома">[i]</span><span class="t-body2">записи живуть на одному телефоні: збережи копію, щоб не загубити їх.</span></li>
-              <li class="list__row"><span class="marker marker--muted" aria-label="до відома">[i]</span><span class="t-body2">синхронізації з годинниками й фітнес-трекерами немає: усе записується вручну.</span></li>
+              <li class="list__row"><span class="marker marker--muted" aria-label="до відома">[i]</span><span class="t-body2">на андроїді синхронізації з годинниками й фітнес-трекерами немає: усе записується вручну. на айфоні можна підключити кроки й км зі «Здоровʼя».</span></li>
               <li class="list__row"><span class="marker marker--muted" aria-label="до відома">[i]</span><span class="t-body2">сповіщень на телефон не приходить, нагадувань немає: відкриваєш, коли хочеш.</span></li>
               <li class="list__row"><span class="marker marker--muted" aria-label="до відома">[i]</span><span class="t-body2">це бета, яку роблять двоє — Олеся й Нитка / AI: щось може зламатися. побачиш — напиши у відгук.</span></li>
             </ul>
@@ -308,7 +395,7 @@
           </details>
           <details class="faq" data-accordion>
             <summary class="faq__trigger"><span class="faq__question">на чому працює?</span><span class="icon-pm" aria-hidden="true"></span></summary>
-            <div class="faq__body t-body2"><p>застосунок зроблено для телефона. на андроїді встановлюй з Chrome (з Firefox теж має вийти, а <b>на телефонах Samsung</b> — і з Samsung Internet), на айфоні — з Safari (на нових айфонах також з Chrome, Firefox чи Edge). на компʼютері він відкриється у вкладці браузера: подивитися можна, але записи зникнуть, щойно закриєш вкладку.</p></div>
+            <div class="faq__body t-body2"><p>застосунок зроблено для телефона. на андроїді встановлюй з <b class="hl">Chrome</b> (з Firefox теж має вийти, а <b>на телефонах Samsung</b> — і з Samsung Internet), на айфоні — з <b class="hl">Safari</b> (на нових айфонах також з Chrome, Firefox чи Edge). на компʼютері він відкриється у вкладці браузера: подивитися можна, але записи зникнуть, щойно закриєш вкладку.</p></div>
           </details>
           <details class="faq" data-accordion>
             <summary class="faq__trigger"><span class="faq__question">а що з приватністю розмови з ШІ?</span><span class="icon-pm" aria-hidden="true"></span></summary>
@@ -320,7 +407,7 @@
           </details>
           <details class="faq" data-accordion>
             <summary class="faq__trigger"><span class="faq__question">застосунок не приймає налаштування від ШІ — що робити?</span><span class="icon-pm" aria-hidden="true"></span></summary>
-            <div class="faq__body t-body2"><p>натисни «скопіювати для ШІ» й встав це в той самий чат — ШІ виправить. потім встав його нову відповідь. якщо застосунок не прочитав лише кілька полів, можна «продовжити без цього». налаштування російською застосунок не приймає.</p></div>
+            <div class="faq__body t-body2"><p>натисни «скопіювати для ШІ» й встав це в той самий чат — ШІ виправить. потім встав його нову відповідь. якщо застосунок не прочитав лише кілька полів, можна «продовжити без цього». <b class="hl">налаштування російською застосунок не приймає</b>.</p></div>
           </details>
           <details class="faq" data-accordion>
             <summary class="faq__trigger"><span class="faq__question">а якщо в мене немає ШІ?</span><span class="icon-pm" aria-hidden="true"></span></summary>
@@ -370,14 +457,9 @@
             <ul class="list faq__body" role="list">
               <li class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">Нитка зараз працює на Claude (Anthropic). але її памʼять — не в чаті: інструкції, рішення, брифи проєктів і нотатки після кожної сесії лежать у файлах на Google диску. нова розмова читає їх і продовжує з того місця, де зупинилась попередня.</span></li>
               <li class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">тому система не привʼязана до одного ШІ: її задумано так, щоб перейти на інший, просто давши йому ці файли.</span></li>
-              <li class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">у роботі допомагали скіли: <b>neethanwu</b> — для <a class="link-inline" href="https://github.com/neethanwu/ascii-art" target="_blank" rel="noopener noreferrer" data-external>ASCII-анімацій</a> і <a class="link-inline" href="https://github.com/unclebob/ub-mode" target="_blank" rel="noopener noreferrer" data-external>ub-mode</a> <b>Роберта К. Мартіна (Uncle Bob)</b> — для чистого коду. ми дуже вдячні авторам!</span></li>
+              <li class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">у роботі допомагали скіли: <b class="hl">neethanwu</b> — для <a class="link-inline" href="https://github.com/neethanwu/ascii-art" target="_blank" rel="noopener noreferrer" data-external>ASCII-анімацій</a> і <a class="link-inline" href="https://github.com/unclebob/ub-mode" target="_blank" rel="noopener noreferrer" data-external>ub-mode</a> <b class="hl">Роберта К. Мартіна (Uncle Bob)</b> — для чистого коду. ми дуже вдячні авторам!</span></li>
             </ul>
           </details>
-          <div class="author-links">
-            <a class="link-small" href="https://www.linkedin.com/in/kishtanovao/" target="_blank" rel="noopener noreferrer" data-author-link>LinkedIn</a>
-            <a class="link-small" href="https://www.behance.net/7c29d01a" target="_blank" rel="noopener noreferrer" data-author-link>Behance</a>
-            <a class="link-small" href="https://github.com/vmit-rgb/body.log" target="_blank" rel="noopener noreferrer" data-author-link>код на GitHub</a>
-          </div>
         </section>
       </main>
 
@@ -394,6 +476,11 @@
     <footer class="footer t-body3">
       <p class="muted">body.log <span class="sep" aria-hidden="true">|</span> бета 1.3.0</p>
       <p class="muted">© 2026 (Олеся + Нитка / AI)</p>
+      <nav class="author-links" aria-label="посилання авторок">
+        <a class="link-small" href="https://www.linkedin.com/in/kishtanovao/" target="_blank" rel="noopener noreferrer" data-author-link>LinkedIn</a>
+        <a class="link-small" href="https://www.behance.net/7c29d01a" target="_blank" rel="noopener noreferrer" data-author-link>Behance</a>
+        <a class="link-small" href="https://github.com/vmit-rgb/body.log" target="_blank" rel="noopener noreferrer" data-author-link>код на GitHub</a>
+      </nav>
     </footer>
 
     <button type="button" class="to-top" aria-label="вгору" hidden><svg class="to-top__icon" viewBox="0 0 25 25" aria-hidden="true" focusable="false"><path d="M11.5567 6.98574C12.1436 6.50665 13.0098 6.54052 13.557 7.08795L21.5623 15.0973C22.1459 15.6812 22.1459 16.6284 21.5623 17.2123C20.9787 17.7962 20.032 17.7962 19.4484 17.2123L12.5 10.2604L5.5516 17.2123C4.96802 17.7962 4.02125 17.7962 3.43768 17.2123C2.85411 16.6284 2.85411 15.6812 3.43768 15.0973L11.443 7.08795L11.5567 6.98574Z" fill="currentColor"/></svg></button>

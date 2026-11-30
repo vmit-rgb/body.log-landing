@@ -1,0 +1,20 @@
+{
+  "app": "https://github.com/vmit-rgb/body.log",
+  "path": "src/ui/hero/",
+  "commit": "265fbac",
+  "sha256": {
+    "engine.js": "ec9f356965812b22290aa45920e391233ac6ee688bebe9da631b78fbd92211a4",
+    "scenes/01-sichen.js": "4528cce0e79a7afae3b1747c361d729a13280712cd72c409af83055f085f304f",
+    "scenes/02-lyutyi.js": "8c6c5b5e32ce1a5ccaeca299c3e12a840c9168ef7d8bf08b6e9794819fb33e85",
+    "scenes/03-berezen.js": "a6253f65b2e3fcd1f65ad105eda4117e3d5950e3b2095c25366337fdf3b2bb1e",
+    "scenes/04-kviten.js": "9a8813939ae8c959475e19c6fd4dcefbf2dd5c7d54dd0c8559dea30aef774071",
+    "scenes/05-traven.js": "910453723e510aa75a0facd61f28ffee81d703207899be89e1ad31ee1795fcfc",
+    "scenes/06-cherven.js": "ad6e182fd8be87e1a04939cd27a8e4039001b8c671fcc065866aa371e052d5c8",
+    "scenes/07-lypen.js": "9ca6dd007f1f04102a111c944a1582ff8a2df1987b67a830a72ec8bb85e490a0",
+    "scenes/08-serpen.js": "738ad9d1b8eae8673b8bf3a4ea2cfb42c0a8d44f965c1845bff6de5fdc04b59c",
+    "scenes/09-veresen.js": "9b8c21eb5aa4044b6d878f48c1d3187b30329a7f4ddf074bd8e72e13ce228f96",
+    "scenes/10-zhovten.js": "e603782dbd00e0f3a66aa8be1ffb836c841a694dbe35c062d866126837d5cb6f",
+    "scenes/11-lystopad.js": "97cb11f63ae454ef283dce4ae2e706c6036a2dc0e09308cbe832f837de3c1fe9",
+    "scenes/12-hruden.js": "fb0d0f436455631a9a3801828325d463ef8cacc945912be58b4545cf27e762fa"
+  }
+}
