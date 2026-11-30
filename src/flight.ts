@@ -1,11 +1,14 @@
 /*
- * «Політ символів», the ASCII background (Олеся + Нитка / AI). The big
- * version, for the landing only (workspace background-animations/
- * flight-big-landing.html, 2026-11-18; the app has the small one, body.log
- * src/ui/flight.ts). Glyphs fly left → right on three planes: far = small,
- * slow, the accent's quiet shade; mid = its mid shade; near = big, faster,
- * muted text. About one run in five is lit in the accent, its tail fading to
- * mid and quiet. Colours come from tokens.css, so the light theme reaches it.
+ * «Політ символів», the ASCII background (Олеся + Нитка / AI). Since
+ * 2026-11-29 the app's small version (body.log src/ui/flight.ts,
+ * background-animations/flight-small-app.html; Olesia: the scene with the
+ * flight in the app «виглядає ахуєнно, треба скопіювати це у лендинг»): three
+ * planes of one size, 9 px like the hero scenes; far = slow, the accent's
+ * quiet shade; mid = its mid shade; near = faster, muted text. Depth comes
+ * from colour, brightness and speed. About one run in five is lit in the
+ * accent, its tail fading to mid and quiet. Colours come from tokens.css, so
+ * the light theme reaches it. (The big 11 / 15 / 22 px version, 2026-11-18,
+ * is in git history.)
  *
  * Stands still (one frame) with the phone's «reduce motion»; pauses while
  * the page is hidden. Decor only: hidden from screen readers.
@@ -30,18 +33,23 @@ export interface Plane {
   readonly len: readonly [number, number];
   readonly tone: Tone;
   readonly litChance: number;
+  /** a run's brightness, lowest and highest */
+  readonly alpha: readonly [number, number];
 }
 
-/** The big version: sizes 11 / 15 / 22, rows 1.5 em. */
+/** The app's planes, as they are (body.log src/ui/flight.ts). */
 export const PLANES: readonly Plane[] = [
-  { size: 11, speed: 16, dens: 1.1, len: [1, 5], tone: 'quiet', litChance: 0.12 },
-  { size: 15, speed: 34, dens: 0.55, len: [2, 7], tone: 'mid', litChance: 0.2 },
-  { size: 22, speed: 70, dens: 0.17, len: [3, 10], tone: 'muted', litChance: 0.25 },
+  { size: 9, speed: 14, dens: 3.2, len: [2, 6], tone: 'quiet', litChance: 0.1, alpha: [0.5, 0.9] },
+  { size: 9, speed: 30, dens: 1.6, len: [3, 9], tone: 'mid', litChance: 0.18, alpha: [0.55, 0.95] },
+  { size: 9, speed: 58, dens: 0.6, len: [4, 13], tone: 'muted', litChance: 0.24, alpha: [0.7, 1] },
 ];
 
 /** Noto Sans Mono's advance is about 0.6 em. */
 const ADVANCE = 0.6;
-const lineOf = (plane: Plane) => Math.round(plane.size * 1.5);
+/** One row: 1.05 em, as the hero scenes. */
+const lineOf = (plane: Plane) => plane.size * 1.05;
+/** Where the glyph's baseline sits in its row. */
+const BASELINE = 0.85;
 
 export interface Run {
   readonly p: number;
@@ -92,7 +100,7 @@ export function makeRun(p: number, anywhere: boolean, w: number, h: number, othe
     if (free) break;
   }
   const rowHash = (((Math.sin(row * 12.9898 + p * 78.233) * 43758.5453) % 1) + 1) % 1;
-  return { p, chars, lit, cw, lh, row, y: (row + 0.8) * lh, x, v: plane.speed * (0.8 + 0.45 * rowHash), alpha: rand(0.55, 1) };
+  return { p, chars, lit, cw, lh, row, y: (row + BASELINE) * lh, x, v: plane.speed * (0.8 + 0.45 * rowHash), alpha: rand(plane.alpha[0], plane.alpha[1]) };
 }
 
 /** Fills a screen of `w` × `h` px with runs on every plane. */
@@ -153,7 +161,7 @@ export function drawFlight(ctx: CanvasRenderingContext2D, runs: readonly Run[], 
           // nearer planes cut a cell out of what is behind them, so overlap reads as depth
           ctx.globalAlpha = 1;
           ctx.fillStyle = c.bg;
-          ctx.fillRect(x, run.y - run.lh * 0.8, run.cw, run.lh);
+          ctx.fillRect(x, run.y - run.lh * BASELINE, run.cw, run.lh);
         }
         ctx.globalAlpha = alpha;
         ctx.fillStyle = colour;
@@ -237,7 +245,7 @@ export function startFlight({ root, canvas, reducedMotion, scheme }: FlightHost)
     run();
   };
   const fonts = document.fonts;
-  if (fonts) void fonts.load(`22px ${font}`).catch(() => undefined).finally(begin);
+  if (fonts) void fonts.load(`9px ${font}`).catch(() => undefined).finally(begin);
   else begin();
 }
 
