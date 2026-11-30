@@ -394,6 +394,75 @@ summary::-webkit-details-marker {
   font-weight: 700;
 }
 
+/*
+ * «а колір теж твій. потицяй:» under the scrolling settings (src/look.ts):
+ * 11 swatches, ☼/☾ on the right in the middle of their rows. On phones the
+ * swatches go 6 + 5 (11 and ☼/☾ with 44 px targets don't fit in 390 px);
+ * from 640 px one row.
+ */
+.look {
+  --sw-tap: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-items);
+  padding: var(--gap-group) 8px 8px;
+}
+.look[hidden] {
+  display: none;
+}
+.look__row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-items);
+}
+.look__swatches {
+  display: grid;
+  grid-template-columns: repeat(6, var(--sw-tap));
+  gap: 4px;
+}
+.look__swatch,
+.look__theme {
+  display: grid;
+  place-items: center;
+  width: var(--sw-tap);
+  height: var(--sw-tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the colour itself: a dot inside the target; the one picked gets a ring, as in the app's picker */
+.look__swatch::before {
+  content: '';
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(var(--sw));
+  box-shadow: 0 0 0 0 var(--ink);
+  transition: box-shadow 120ms;
+}
+.look__swatch[aria-pressed='true']::before {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+}
+.look__theme {
+  color: var(--accent);
+}
+.look__theme svg {
+  width: 25px;
+  height: 25px;
+}
+@media (max-width: 374px) {
+  .look {
+    --sw-tap: 40px;
+  }
+}
+@media (min-width: 640px) {
+  .look__swatches {
+    grid-template-columns: repeat(11, var(--sw-tap));
+  }
+}
+
 /* read by screen readers only («ти:» / «ШІ:» before each line of the chat) */
 .sr-only {
   position: absolute;

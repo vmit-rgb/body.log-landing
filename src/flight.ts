@@ -233,10 +233,15 @@ export function startFlight({ root, canvas, reducedMotion, scheme }: FlightHost)
   };
 
   reducedMotion.addEventListener('change', run);
-  scheme.addEventListener('change', () => {
+  const recolour = () => {
     colours = readColours(root);
     run();
-  });
+  };
+  scheme.addEventListener('change', recolour);
+  // the theme and accent the visitor tries (look.ts), and the accent flicker, which writes --accent-rgb on the root
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(recolour).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-accent', 'style'] });
+  }
   document.addEventListener('visibilitychange', run);
   addEventListener('resize', resize);
 
