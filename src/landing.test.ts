@@ -292,6 +292,32 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
     });
   });
 
+  describe('link preview', () => {
+    const meta = (key: string) =>
+      document.querySelector(`meta[property="${key}"], meta[name="${key}"]`)?.getAttribute('content');
+    const address = (path: string) => `https://vmit-rgb.github.io/body.log-landing/${path}`;
+
+    beforeEach(() => load('unknown', false, lang));
+
+    it('repeats the words of the hero', () => {
+      const heading = document.querySelector('.hero__title')!.textContent;
+      const line = document.querySelector('.hero__sub')!.textContent;
+      expect(meta('og:title')).toBe(`body.log — ${heading}`);
+      expect(meta('og:description')).toBe(line);
+      expect(meta('description')).toBe(line);
+    });
+
+    it('gives the address, language and image of its own page', () => {
+      const own = lang === 'uk'
+        ? { url: address(''), locale: 'uk_UA', image: address('og.png') }
+        : { url: address('en/'), locale: 'en_GB', image: address('og-en.png') };
+      expect(meta('og:url')).toBe(own.url);
+      expect(meta('og:locale')).toBe(own.locale);
+      expect(meta('og:image')).toBe(own.image);
+      expect(meta('twitter:card')).toBe('summary_large_image');
+    });
+  });
+
   describe('screenshots', () => {
     beforeEach(() => load('android', false, lang));
 
