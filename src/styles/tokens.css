@@ -44,15 +44,27 @@
   --panel: rgb(18 20 19 / 55%);
   --glass-blur: blur(4px);
 
-  --gap-nano: 2px;
+  /* spacing and lines of text sit on a 4 px grid, as in the app (tokens.css) */
   --gap-micro: 4px;
   --gap-items: 8px;
+  --gap-inner: 12px;
   --gap-group: 16px;
   --gap-section: 24px;
   --gap-huge: 48px;
   --pad-screen-top: 24px;
   --pad-screen-x: 16px;
   --tap: 48px;
+  /* the side margins of the desktop page */
+  --pad-wide: 88px;
+
+  /* a line of text by its font size */
+  --lh-12: 16px;
+  --lh-14: 20px;
+  --lh-17: 24px;
+  --lh-24: 32px;
+  --lh-29: 40px;
+  --lh-34: 44px;
+  --lh-42: 52px;
   --stroke-control: 1.3px;
 
   --font: 'Noto Sans Mono', ui-monospace, 'DejaVu Sans Mono', monospace;

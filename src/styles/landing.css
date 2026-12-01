@@ -12,7 +12,7 @@ body {
   font-family: var(--font);
   font-weight: 420;
   font-size: 17px;
-  line-height: 1.3;
+  line-height: var(--lh-17);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -51,25 +51,29 @@ ol {
   font-size: 29px;
   font-weight: 700;
   font-stretch: 80%;
-  line-height: 1.3;
+  line-height: var(--lh-29);
 }
 .t-body1 {
   font-size: 17px;
+  line-height: var(--lh-17);
   font-weight: 420;
   font-stretch: 94%;
 }
 .t-body2 {
   font-size: 14px;
+  line-height: var(--lh-14);
   font-weight: 420;
   font-stretch: 98%;
 }
 .t-body2-bold {
   font-size: 14px;
+  line-height: var(--lh-14);
   font-weight: 720;
   font-stretch: 98%;
 }
 .t-body3 {
   font-size: 12px;
+  line-height: var(--lh-12);
   font-weight: 420;
 }
 .muted {
@@ -131,7 +135,7 @@ ol {
   font-size: 42px;
   font-weight: 620;
   font-stretch: 63%;
-  line-height: 1.2;
+  line-height: var(--lh-42);
 }
 
 /* controls */
@@ -149,10 +153,11 @@ ol {
   align-items: center;
   justify-content: center;
   min-height: var(--tap);
-  padding: 8px;
+  padding: var(--gap-items);
   background: var(--accent);
   color: var(--on-accent);
   font-size: 17px;
+  line-height: var(--lh-17);
   font-weight: 600;
   font-stretch: 94%;
 }
@@ -162,12 +167,13 @@ ol {
   justify-content: center;
   min-height: var(--tap);
   width: 100%;
-  padding: 8px 16px;
+  padding: var(--gap-items) var(--gap-group);
   border: var(--stroke-control) solid var(--accent);
   border-radius: 999px;
   background: none;
   color: var(--accent);
   font-size: 14px;
+  line-height: var(--lh-14);
   font-weight: 600;
   font-stretch: 98%;
   text-align: center;
@@ -176,11 +182,12 @@ ol {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  padding: 8px 0;
+  padding: var(--gap-items) 0;
   border: 0;
   background: none;
   color: var(--accent);
   font-size: 12px;
+  line-height: var(--lh-12);
   font-weight: 600;
 }
 .link-small[aria-disabled='true'] {
@@ -217,6 +224,7 @@ ol {
 .marker {
   flex: none;
   font-size: 14px;
+  line-height: var(--lh-14);
   font-weight: 720;
   font-stretch: 98%;
 }
@@ -233,24 +241,26 @@ ol {
   display: flex;
   flex-direction: column;
   gap: var(--gap-group);
-  padding: 8px;
+  padding: var(--gap-group);
   background: var(--sunk);
-  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 /* install tabs */
 .tabs {
   display: flex;
-  border: var(--stroke-control) solid var(--accent);
+  outline: var(--stroke-control) solid var(--accent);
+  outline-offset: calc(-1 * var(--stroke-control));
 }
 .tab {
   flex: 1 1 0;
   min-height: var(--tap);
-  padding: 8px;
+  padding: var(--gap-items);
   border: 0;
   background: none;
   color: var(--accent);
   font-size: 17px;
+  line-height: var(--lh-17);
   font-weight: 600;
   font-stretch: 94%;
 }
@@ -278,14 +288,14 @@ ol {
   font-size: 24px;
   font-weight: 500;
   font-stretch: 90%;
-  line-height: 1.3;
+  line-height: var(--lh-24);
 }
 .step__n {
   flex: none;
   color: var(--accent);
 }
 .steps {
-  padding-left: 1.6em;
+  padding-left: 32px;
 }
 /*
  * Beta 1.0.1 (FIXES-1.0.1.md, B1, B4; Olesia, 2026-11-22): a tab holds the text steps,
@@ -356,17 +366,19 @@ summary::-webkit-details-marker {
   display: flex;
   flex-direction: column;
   gap: var(--gap-items);
-  padding: 0 0 4px 4px;
+  /* one axis with the body; + / − on the line of the questions' ones */
+  padding: 0 var(--gap-items) var(--gap-micro);
 }
 .feature__row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--gap-items);
 }
 .feature__title {
   flex: 1;
   color: var(--accent);
   font-size: 24px;
+  line-height: var(--lh-24);
   font-weight: 500;
   font-stretch: 90%;
   text-decoration: underline;
@@ -377,7 +389,7 @@ summary::-webkit-details-marker {
   flex-direction: column;
   gap: var(--gap-group);
   margin-top: var(--gap-items);
-  padding: 0 8px 8px;
+  padding: 0 var(--gap-items) var(--gap-inner);
 }
 .feature__text {
   display: flex;
@@ -385,7 +397,7 @@ summary::-webkit-details-marker {
   gap: var(--gap-group);
 }
 .bullets {
-  padding-left: 21px;
+  padding-left: var(--gap-section);
 }
 /* emoticons and the name body.log in running text: bold, in the accent (COPY.md rules; L18, Olesia 2026-11-21);
    .hl: the words Olesia marks the same way to stand out (2026-11-30) */
@@ -407,7 +419,7 @@ summary::-webkit-details-marker {
   display: flex;
   flex-direction: column;
   gap: var(--gap-items);
-  padding: var(--gap-group) 8px 8px;
+  padding: var(--gap-group) var(--gap-items) var(--gap-items);
 }
 .look[hidden] {
   display: none;
@@ -420,7 +432,7 @@ summary::-webkit-details-marker {
 .look__swatches {
   display: grid;
   grid-template-columns: repeat(6, var(--sw-tap));
-  gap: 4px;
+  gap: var(--gap-micro);
 }
 .look__swatch,
 .look__theme {
@@ -451,8 +463,8 @@ summary::-webkit-details-marker {
   color: var(--accent);
 }
 .look__theme svg {
-  width: 25px;
-  height: 25px;
+  width: 24px;
+  height: 24px;
 }
 @media (max-width: 374px) {
   .look {
@@ -721,7 +733,7 @@ summary::-webkit-details-marker {
 }
 .shot--pair {
   width: calc(50% - var(--gap-items));
-  max-width: 171px;
+  max-width: 172px;
 }
 .shots--settings {
   flex-direction: column;
@@ -761,6 +773,7 @@ summary::-webkit-details-marker {
 .case__title {
   margin: var(--gap-items) 0 0;
   font-size: 17px;
+  line-height: var(--lh-17);
   font-weight: 700;
 }
 .case__next {
@@ -769,6 +782,7 @@ summary::-webkit-details-marker {
   margin-top: auto;
   /* 14 px at least, as hints in the app since wave 8 */
   font-size: 14px;
+  line-height: var(--lh-14);
 }
 .case__next[hidden] {
   display: none;
@@ -870,9 +884,9 @@ summary::-webkit-details-marker {
  */
 .section.section--hero {
   /* the header's glass and the hero's touch, so no strip of bare background shows between them */
-  /* .columns keeps 48 − 12 px above the first section (glass.css) */
-  margin-top: calc(12px - var(--gap-huge));
-  /* the header's glass already ends 24 px under its text (the 48 px tap area of «укр / eng» + 12 px) */
+  /* .columns keeps 48 − 16 px above the first section (glass.css) */
+  margin-top: calc(var(--gap-group) - var(--gap-huge));
+  /* the header's glass already ends 24 px under its text (the 48 px tap area of «укр / eng» + 16 px) */
   padding-top: 0;
 }
 .hero__scene {
@@ -899,7 +913,7 @@ summary::-webkit-details-marker {
   mask-image: var(--fade);
   /* −24 px above (Olesia, 2026-11-30): its faded top goes 24 px under the header's text
      (and over the 24 px the header's glass keeps under it) */
-  margin-top: -48px;
+  margin-top: -52px;
   pointer-events: none;
 }
 /* −24 px below too: the title stands over the scene's faded bottom */
@@ -965,8 +979,8 @@ summary::-webkit-details-marker {
   -webkit-tap-highlight-color: transparent;
 }
 .month-nav__step svg {
-  width: 25px;
-  height: 25px;
+  width: 24px;
+  height: 24px;
 }
 .month-nav__step path {
   stroke: currentColor;
@@ -984,6 +998,7 @@ summary::-webkit-details-marker {
   margin: 0;
   color: var(--ink);
   font-size: 17px;
+  line-height: var(--lh-17);
   font-weight: 700;
 }
 /*
@@ -1005,6 +1020,7 @@ summary::-webkit-details-marker {
 .section--hero[data-browsing] .hero__words .month-nav__name {
   min-width: 9ch;
   font-size: 34px;
+  line-height: var(--lh-34);
   font-weight: 660;
   font-stretch: 63%;
   text-align: center;
@@ -1019,14 +1035,15 @@ summary::-webkit-details-marker {
 .faq__trigger {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--gap-items);
   min-height: var(--tap);
-  padding: 0 0 4px 4px;
+  padding: 0 var(--gap-items) var(--gap-micro) 0;
 }
 .faq__question {
   flex: 1;
   color: var(--accent);
   font-size: 14px;
+  line-height: var(--lh-14);
   font-stretch: 98%;
   text-decoration: underline;
   text-underline-position: from-font;
@@ -1035,7 +1052,7 @@ summary::-webkit-details-marker {
   display: flex;
   flex-direction: column;
   gap: var(--gap-items);
-  padding: 0 0 8px 4px;
+  padding: 0 0 var(--gap-items);
 }
 
 /* «хто це робить» */
@@ -1053,9 +1070,9 @@ summary::-webkit-details-marker {
   display: flex;
   flex-direction: column;
   gap: var(--gap-items);
-  padding: 16px;
+  padding: var(--gap-group);
   background: var(--surface);
-  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .card__name {
   margin: 0;
@@ -1063,7 +1080,7 @@ summary::-webkit-details-marker {
   font-size: 24px;
   font-weight: 500;
   font-stretch: 90%;
-  line-height: 1.3;
+  line-height: var(--lh-24);
 }
 /* LinkedIn, Behance, the code: in the footer since 2026-11-30 (Olesia), under the © line */
 .footer .author-links {
@@ -1080,9 +1097,9 @@ summary::-webkit-details-marker {
   display: flex;
   flex-direction: column;
   gap: var(--gap-group);
-  padding: 24px;
+  padding: var(--gap-group);
   background: var(--surface);
-  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .qr {
   width: 232px;
@@ -1098,9 +1115,9 @@ summary::-webkit-details-marker {
 .footer {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-nano);
+  gap: var(--gap-micro);
   margin-top: var(--gap-huge);
-  padding: 16px var(--pad-screen-x) 24px;
+  padding: var(--gap-group) var(--pad-screen-x) var(--gap-section);
 }
 
 /* «|» between the parts of a line, in the accent, as in the app (body.log .sep; Olesia, 2026-11-29, FIXES-1.3 item 14) */
@@ -1135,8 +1152,8 @@ summary::-webkit-details-marker {
 }
 .to-top__icon {
   display: block;
-  width: 25px;
-  height: 25px;
+  width: 24px;
+  height: 24px;
 }
 @media (hover: hover) {
   .to-top:hover {
@@ -1226,13 +1243,13 @@ summary::-webkit-details-marker {
 /* desktop 1440 layout (Figma 519:3): margins 120, column 720 + sticky QR card 400 */
 @media (min-width: 1024px) {
   .top {
-    padding: var(--pad-screen-top) clamp(24px, 8.33vw, 120px) 0;
+    padding: var(--pad-screen-top) var(--pad-wide) 0;
   }
   .columns {
     display: flex;
-    gap: clamp(40px, 5.56vw, 80px);
+    gap: 56px;
     align-items: flex-start;
-    padding: 64px clamp(24px, 8.33vw, 120px) 0;
+    padding: 64px var(--pad-wide) 0;
   }
   .main {
     flex: 0 1 720px;
@@ -1249,7 +1266,8 @@ summary::-webkit-details-marker {
    */
   .section--hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(280px, 46%, 340px);
+    /* the text never narrower than the title's longest word: the scene gives way */
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, 332px);
     /*
      * the way in comes right under the text, however short it gets (the title
      * leaves once the months are turned); the switcher's line right under the scene
@@ -1294,6 +1312,7 @@ summary::-webkit-details-marker {
   .hero__title {
     /* 50 px at 1440; smaller near 1024, so «підлаштовується» fits beside the screen */
     font-size: clamp(36px, 3.5vw, 50px);
+    line-height: 44px;
     font-weight: 660;
     font-stretch: 62%;
   }
@@ -1318,7 +1337,7 @@ summary::-webkit-details-marker {
     background: none;
   }
   .shot--pair {
-    width: 171px;
+    width: 172px;
   }
   /* the three cases side by side */
   .cases {
@@ -1355,7 +1374,33 @@ summary::-webkit-details-marker {
     align-self: center;
   }
   .footer {
-    padding: 16px clamp(24px, 8.33vw, 120px) 24px;
+    padding: var(--gap-group) var(--pad-wide) var(--gap-section);
+  }
+}
+
+/* the wider margins and the title's line by width, in whole steps of the grid */
+@media (min-width: 1200px) {
+  :root {
+    --pad-wide: 104px;
+  }
+  .columns {
+    gap: 64px;
+  }
+  .hero__title {
+    line-height: 52px;
+  }
+}
+@media (min-width: 1320px) {
+  .hero__title {
+    line-height: 60px;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --pad-wide: 120px;
+  }
+  .columns {
+    gap: 80px;
   }
 }
 

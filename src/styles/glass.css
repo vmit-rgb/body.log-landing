@@ -40,18 +40,18 @@
 
 /* the blocks that had no box get some room inside their glass */
 .top {
-  padding-bottom: 12px;
+  padding-bottom: var(--gap-group);
 }
 .section {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: var(--gap-group);
+  padding-bottom: var(--gap-group);
 }
 .footer {
-  padding-top: 12px;
+  padding-top: var(--gap-group);
 }
 /* the header's glass touches the first section's: keep the old 48 px of air between them */
 .columns {
-  padding-top: calc(var(--gap-huge) - 12px);
+  padding-top: calc(var(--gap-huge) - var(--gap-group));
 }
 
 @media (min-width: 1024px) {
@@ -61,6 +61,6 @@
     padding: var(--pad-screen-x);
   }
   .columns {
-    padding-top: calc(64px - 12px);
+    padding-top: calc(64px - var(--gap-group));
   }
 }
