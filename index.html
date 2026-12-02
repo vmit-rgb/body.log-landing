@@ -9,7 +9,7 @@
     <meta name="referrer" content="no-referrer" />
     <!-- the kept theme and accent before the first paint (src/look.ts, THEME_SCRIPT) -->
     <script>(function(){var d=document.documentElement,t,a;try{t=localStorage.getItem('bodylog-landing-theme');a=localStorage.getItem('bodylog-landing-accent')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(!/^(gray|orange|pink|magenta|purple|violet|blue|sky|cyan|mint|green)$/.test(a||''))a='pink';d.dataset.theme=t;d.dataset.accent=a})()</script>
-    <meta name="description" content="твої налаштування, твої вправи, твої нотатки" />
+    <meta name="description" content="щоденник руху, який підлаштовується під твоє тіло: твої вправи, розминки й питання про самопочуття. безкоштовно, без реєстрації, записи тільки на телефоні." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="body.log" />
     <meta property="og:url" content="https://vmit-rgb.github.io/body.log-landing/" />
@@ -25,6 +25,23 @@
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="alternate" hreflang="uk" href="https://vmit-rgb.github.io/body.log-landing/" />
     <link rel="alternate" hreflang="en" href="https://vmit-rgb.github.io/body.log-landing/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://vmit-rgb.github.io/body.log-landing/" />
+    <link rel="canonical" href="https://vmit-rgb.github.io/body.log-landing/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "body.log",
+        "url": "https://vmit-rgb.github.io/body.log/",
+        "description": "щоденник руху, який підлаштовується під твоє тіло: твої вправи, розминки й питання про самопочуття. безкоштовно, без реєстрації, записи тільки на телефоні.",
+        "inLanguage": "uk",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Android, iOS",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "UAH" },
+        "author": { "@type": "Person", "name": "Олеся + Нитка / AI" }
+      }
+    </script>
     <style>
       /* loading, the same as in the app (body.log index.html, Figma screen/loading 347:9064):
          here, not in the stylesheets, so it shows before anything else loads; boot.ts takes it away */

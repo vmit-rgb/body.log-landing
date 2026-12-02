@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ukHtml from '../index.html?raw';
 import enHtml from '../en/index.html?raw';
+import sitemap from '../public/sitemap.xml?raw';
 import { initLanding, type PromptEnv, TOAST_MS } from './landing';
 import { wireToTop } from './totop';
 
@@ -304,7 +305,6 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
       const line = document.querySelector('.hero__sub')!.textContent;
       expect(meta('og:title')).toBe(`body.log — ${heading}`);
       expect(meta('og:description')).toBe(line);
-      expect(meta('description')).toBe(line);
     });
 
     it('gives the address, language and image of its own page', () => {
@@ -315,6 +315,65 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
       expect(meta('og:locale')).toBe(own.locale);
       expect(meta('og:image')).toBe(own.image);
       expect(meta('twitter:card')).toBe('summary_large_image');
+    });
+  });
+
+  describe('search', () => {
+    const address = (path: string) => `https://vmit-rgb.github.io/body.log-landing/${path}`;
+    const own = lang === 'uk' ? address('') : address('en/');
+    const description = () => document.querySelector('meta[name="description"]')!.getAttribute('content')!;
+    const structured = () => {
+      const json = page.html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '';
+      return JSON.parse(json) as Record<string, unknown>;
+    };
+
+    beforeEach(() => load('unknown', false, lang));
+
+    // search results cut a description at about 160 characters
+    it('describes the page in the words of the heading, short enough to show whole', () => {
+      const heading = document.querySelector('.hero__title')!.textContent!;
+      expect(description().startsWith(heading)).toBe(true);
+      expect(description().length).toBeLessThanOrEqual(160);
+    });
+
+    it('names its own address as the one to index and points to both languages', () => {
+      expect(document.querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe(own);
+      const alternates = [...document.querySelectorAll('link[rel="alternate"]')].map((link) => [
+        link.getAttribute('hreflang'),
+        link.getAttribute('href'),
+      ]);
+      expect(alternates).toEqual([
+        ['uk', address('')],
+        ['en', address('en/')],
+        ['x-default', address('')],
+      ]);
+    });
+
+    it('describes the app for search engines in the language of the page', () => {
+      const data = structured();
+      expect(data['@type']).toBe('WebApplication');
+      expect(data.name).toBe('body.log');
+      expect(data.inLanguage).toBe(lang);
+      expect(data.description).toBe(description());
+      const app = 'https://vmit-rgb.github.io/body.log/';
+      expect(data.url).toBe(lang === 'uk' ? app : `${app}?lang=en`);
+      expect(data.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'UAH' });
+    });
+
+    it('is listed in the sitemap with the same language links', () => {
+      const xml = new DOMParser().parseFromString(sitemap, 'application/xml');
+      const urls = [...xml.getElementsByTagName('url')];
+      expect(urls).toHaveLength(2);
+      const entry = urls.find((url) => url.getElementsByTagName('loc')[0]?.textContent === own)!;
+      const links = [...entry.getElementsByTagName('xhtml:link')].map((link) => [
+        link.getAttribute('hreflang'),
+        link.getAttribute('href'),
+      ]);
+      expect(links).toEqual([
+        ['uk', address('')],
+        ['en', address('en/')],
+        ['x-default', address('')],
+      ]);
     });
   });
 
