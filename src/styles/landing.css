@@ -178,6 +178,10 @@ ol {
 .button-primary [data-arrow] {
   margin-left: 1ch;
 }
+/* «як почати» without an underline (Olesia, 2026-12-03) */
+.button-primary[href="#start"] {
+  text-decoration: none;
+}
 .button-pill {
   display: flex;
   align-items: center;
