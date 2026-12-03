@@ -9,8 +9,10 @@
  * and has no «ще раз» (Olesia).
  *
  * The whole chat is HTML in the page, so it reads without JavaScript and to a
- * screen reader. With «reduce motion» it shows at once. A touch, the wheel or a
- * key on the chat while it plays stops the motion and shows it all (WCAG 2.2.2).
+ * screen reader. With «reduce motion» it shows at once. The wheel or a key on
+ * the chat while it plays stops the motion and shows it all (WCAG 2.2.2). A tap
+ * doesn't (Olesia, 2026-12-03): the chat goes on, and a finger that scrolls up
+ * keeps its place until it comes back to the bottom.
  */
 
 /** The AI «types» this long before each of its lines. */
@@ -30,6 +32,9 @@ export function mountChat(doc: Document, { reducedMotion }: ChatEnv): void {
   if (!chat || !log) return;
   const lines = [...chat.querySelectorAll<HTMLElement>('.msg')];
   const toBottom = () => { log.scrollTop = log.scrollHeight; };
+  // off while a finger has scrolled the chat up, back on at the bottom
+  let following = true;
+  const follow = () => { if (following) toBottom(); };
 
   if (reducedMotion || typeof IntersectionObserver !== 'function') {
     toBottom();
@@ -64,7 +69,7 @@ export function mountChat(doc: Document, { reducedMotion }: ChatEnv): void {
           dots.setAttribute('aria-hidden', 'true');
           dots.innerHTML = '<i></i><i></i><i></i>';
           line.before(dots);
-          toBottom();
+          follow();
         }, typingAt));
         at += TYPING_MS;
       }
@@ -72,7 +77,7 @@ export function mountChat(doc: Document, { reducedMotion }: ChatEnv): void {
         dots?.remove();
         dots = null;
         line.classList.remove('msg--waiting');
-        toBottom();
+        follow();
       }, at));
       at += Number(line.dataset.hold) || HOLD_MS;
     }
@@ -87,7 +92,11 @@ export function mountChat(doc: Document, { reducedMotion }: ChatEnv): void {
     play();
   }, { threshold: 0.5 });
   seen.observe(chat);
-  for (const type of ['pointerdown', 'wheel', 'keydown', 'touchstart']) {
+  for (const type of ['wheel', 'keydown']) {
     log.addEventListener(type, showAll, { passive: true });
   }
+  log.addEventListener('touchstart', () => { following = false; }, { passive: true });
+  log.addEventListener('scroll', () => {
+    if (log.scrollHeight - log.scrollTop - log.clientHeight < 8) following = true;
+  }, { passive: true });
 }

@@ -111,7 +111,7 @@
           <div class="hero__scene" data-hero-scene aria-hidden="true" hidden><canvas></canvas></div>
           <div class="hero__words">
             <h1 id="hero-title" class="hero__title">щоденник руху, який підлаштовується під <b class="hl">твоє</b> тіло</h1>
-            <p class="t-body1 hero__sub"><b class="hl">твої</b> налаштування, <b class="hl">твої</b> вправи, <b class="hl">твої</b> нотатки</p>
+            <p class="t-body1 hero__sub"><b class="hl">твої</b> налаштування,<br /><b class="hl">твої</b> вправи, <b class="hl">твої</b> нотатки</p>
           </div>
           <div class="hero__months" data-hero-months hidden>
             <div class="month-nav" data-month-nav>
@@ -119,7 +119,7 @@
               <p class="month-nav__name" data-month-name aria-live="polite"></p>
               <button type="button" class="month-nav__step" data-month-step="1" aria-label="наступний місяць"><svg viewBox="0 0 25 25" aria-hidden="true" focusable="false"><path d="M20.1724 11.9004V13.9365L4.82764 21.5V18.2275L16.1362 12.8457L4.82764 6.77246V3.5L20.1724 11.9004Z" fill="currentColor"/></svg></button>
             </div>
-            <p class="t-body3 muted">у застосунку щомісяця нова ASCII-сцена — нагадує про плинність часу.</p>
+            <p class="t-body3 muted">у застосунку щомісяця нова ASCII-сцена<br />нагадує про плинність часу</p>
           </div>
           <div class="hero__start">
             <p class="t-body1 hero__free">безкоштовно, без реєстрації</p>
@@ -207,7 +207,7 @@
             </div>
             <p class="t-body3 muted" id="chat-caption">розмову скорочено. погортай угору, там уся розмова.</p>
           </div>
-          <p class="t-body1">маєш вправи від фізіотерапевта? дай їх ШІ — і в застосунку буде саме <b class="hl">твоя</b> програма <b class="emo" aria-hidden="true">&lt;3</b></p>
+          <p class="t-body1">маєш свої вправи? дай їх ШІ, і в застосунку буде саме <b class="hl">твоя</b> програма <b class="emo" aria-hidden="true">&lt;3</b></p>
           <p class="t-body2 muted">немає ШІ? у застосунку натисни «почати без ШІ».</p>
         </section>
 
@@ -269,11 +269,11 @@
                 <div class="feature__text t-body2">
                   <ul class="bullets">
                     <li>ти обираєш, про що питати й коли: біль, затерплість, тиск, пульс (є таймер), нотатка.</li>
-                    <li>поруч — підходи, вага, секундомір і що було минулого разу.</li>
+                    <li>тренування: підходи, вага, секундомір і що було минулого разу.</li>
                     <li>крапки в календарі показують, що було в який день.</li>
                     <li>середнє рахується за 7 днів чи за обраний період, з графіком.</li>
-                    <li>пошук у нотатках нагадає, коли боліло і що було того дня.</li>
-                    <li>PDF налаштовуєш під себе й зберігаєш — для себе, лікаря чи фізіотерапевта.</li>
+                    <li>пошук у нотатках нагадає, що і коли було.</li>
+                    <li>PDF налаштовуєш під себе й зберігаєш: для себе, лікаря чи фізіотерапевта.</li>
                   </ul>
                 </div>
                 <div class="shots">
@@ -326,7 +326,7 @@
                     <li>повідомлення можуть лишатися на екрані, доки не закриєш.</li>
                     <li>є світла тема для вулиці.</li>
                   </ul>
-                  <p><em>якось були зайняті руки, тож секундомір запускала й зупиняла носом — працює.</em></p>
+                  <p><em>у деяких вправах зайняті руки, тож секундомір запускаю й зупиняю носом — працює.</em></p>
                   <p>люди з інвалідністю ще не тестували застосунок. якщо щось незручно — напиши, це дуже допоможе.</p>
                 </div>
                 <div class="shots">
@@ -370,7 +370,7 @@
               <ol class="steps t-body1">
                 <li>відкрий <a class="link-inline" href="%VITE_APP_URL%" data-app-link>застосунок</a> у Chrome.</li>
                 <li>натисни «встановити» в застосунку або меню ⋮ <span aria-hidden="true">-></span><span class="sr-only">далі</span> «встановити застосунок».</li>
-                <li>відкрий застосунок з головного екрана — далі все там.</li>
+                <li>відкрий застосунок з головного екрана й налаштовуй уже там, не в Chrome.</li>
               </ol>
               <div data-install-demo="android"></div>
               <a class="button-primary tab-panel__go" href="%VITE_APP_URL%" data-app-link>перейти в застосунок</a>
@@ -489,14 +489,14 @@
               <p class="t-body2">ШІ-інженерка <b class="brand">body.log</b>.<br />пише код, тести й чернетки текстів, робить аудити й сперечається, коли не згодна.<br />імʼя вибрала сама: щоб нитка між розмовами не рвалася.</p>
             </div>
           </div>
-          <details class="faq" data-accordion>
-            <summary class="faq__trigger"><span class="faq__question">як ми працюємо</span><span class="icon-pm" aria-hidden="true"></span></summary>
+          <div class="faq faq--static">
+            <h3 class="faq__trigger"><span class="faq__question">як ми працюємо</span></h3>
             <ul class="list faq__body" role="list">
               <li class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">Нитка зараз працює на Claude (Anthropic). але її памʼять — не в чаті: інструкції, рішення, брифи проєктів і нотатки після кожної сесії лежать у файлах на Google диску. нова розмова читає їх і продовжує з того місця, де зупинилась попередня.</span></li>
               <li class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">тому система не привʼязана до одного ШІ: щоб перейти на інший, за задумом досить дати йому ці файли.</span></li>
               <li class="list__row"><span class="marker marker--accent" aria-hidden="true">&gt;</span><span class="t-body2">нам допомагали два скіли: <a class="link-inline" href="https://github.com/neethanwu/ascii-art" target="_blank" rel="noopener noreferrer" data-external>ascii-art</a> від <b class="hl">neethanwu</b> для ASCII-анімацій і <a class="link-inline" href="https://github.com/unclebob/ub-mode" target="_blank" rel="noopener noreferrer" data-external>ub-mode</a> від <b class="hl">Роберта К. Мартіна (Uncle Bob)</b> для чистого коду. дуже дякуємо авторам!</span></li>
             </ul>
-          </details>
+          </div>
         </section>
       </main>
 
