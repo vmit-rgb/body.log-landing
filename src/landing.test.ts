@@ -13,7 +13,6 @@ const PAGES = {
     failed: 'не вдалося скопіювати',
     codeLink: 'код на GitHub',
     firstFeature: 'під тебе, а не навпаки',
-    firstQuestion: 'хто бачить мої записи й розмову з ШІ?',
   },
   en: {
     html: enHtml,
@@ -22,7 +21,6 @@ const PAGES = {
     failed: "couldn't copy",
     codeLink: 'code on GitHub',
     firstFeature: 'built around you, not the other way round',
-    firstQuestion: 'who sees my entries and my AI conversation?',
   },
 } as const;
 type Lang = keyof typeof PAGES;
@@ -279,17 +277,17 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
         .filter((d) => d.open)
         .map((d) => d.querySelector('summary')!.textContent!.trim());
 
-    it('on a phone opens only the first feature and the first question', () => {
+    it('on a phone opens only the first feature; every question starts closed', () => {
       load('android', false, lang);
-      expect(openTitles()).toEqual([expect.stringContaining(page.firstFeature), page.firstQuestion]);
+      expect(openTitles()).toEqual([expect.stringContaining(page.firstFeature)]);
     });
 
-    it('on a wide screen opens all of them', () => {
+    it('on a wide screen opens every feature, and no question', () => {
       load('unknown', true, lang);
-      const all = document.querySelectorAll('[data-accordion]');
       // 5 features and 9 questions (LANDING-CUT.md), and «як ми працюємо»
-      expect(all.length).toBe(15);
-      expect(openTitles()).toHaveLength(all.length);
+      expect(document.querySelectorAll('[data-accordion]')).toHaveLength(15);
+      expect(openTitles()).toHaveLength(5);
+      expect(document.querySelectorAll('details.faq[open]')).toHaveLength(0);
     });
   });
 

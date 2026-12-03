@@ -19,11 +19,11 @@ describe.each([
     expect(markers).toEqual(['[!]', '[!]', '[!]', '[i]']);
   });
 
-  it('has 9 questions, the first open', () => {
+  it('has 9 questions, all closed (Olesia, 2026-12-03)', () => {
     load(html);
     const questions = [...document.querySelectorAll<HTMLDetailsElement>('.section--faq details.faq')];
     expect(questions).toHaveLength(9);
-    expect(questions.map((q) => q.open)).toEqual([true, false, false, false, false, false, false, false, false]);
+    expect(questions.filter((q) => q.open)).toHaveLength(0);
   });
 
   it('«що це й навіщо» goes straight from its title to 5 accordions', () => {

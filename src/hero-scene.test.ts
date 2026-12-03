@@ -150,6 +150,23 @@ describe('the hero on the page', () => {
     expect(document.querySelector('[data-month-name]')!.textContent).toBe('січень');
   });
 
+  it('on a computer turning the months leaves the layout as it is: the title stays, the switcher stays under the scene', async () => {
+    const before = window.matchMedia;
+    window.matchMedia = ((query: string) => ({ matches: query === '(min-width: 1024px)' })) as unknown as typeof window.matchMedia;
+    try {
+      load(ukHtml);
+      mountHero(document, { lang: 'uk', now: new Date(2026, 10, 29), reducedMotion: still, make: fakeEngines().make });
+      await settle();
+      const nav = document.querySelector<HTMLElement>('[data-month-nav]')!;
+      document.querySelector<HTMLButtonElement>('[data-month-step="1"]')!.click();
+      expect(document.querySelector('.section--hero')!.hasAttribute('data-browsing')).toBe(false);
+      expect(document.querySelector('.hero__words')!.contains(nav)).toBe(false);
+      expect(document.querySelector('[data-month-name]')!.textContent).toBe('грудень');
+    } finally {
+      window.matchMedia = before;
+    }
+  });
+
   it('the arrows have names for a screen reader, the month name is announced', () => {
     load(ukHtml);
     const labels = [...document.querySelectorAll('[data-month-step]')].map((b) => b.getAttribute('aria-label'));

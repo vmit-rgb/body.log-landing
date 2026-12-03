@@ -371,8 +371,8 @@ summary::-webkit-details-marker {
   display: flex;
   flex-direction: column;
   gap: var(--gap-items);
-  /* one axis with the body; + / − on the line of the questions' ones */
-  padding: 0 var(--gap-items) var(--gap-micro);
+  /* one axis with the body; + / − on the line of the questions' ones; air under a closed one (Olesia, 2026-12-03) */
+  padding: 0 var(--gap-items) var(--gap-group);
 }
 .feature__row {
   display: flex;
@@ -393,8 +393,7 @@ summary::-webkit-details-marker {
   display: flex;
   flex-direction: column;
   gap: var(--gap-group);
-  margin-top: var(--gap-items);
-  padding: 0 var(--gap-items) var(--gap-inner);
+  padding: 0 var(--gap-items) var(--gap-section);
 }
 .feature__text {
   display: flex;
@@ -468,8 +467,8 @@ summary::-webkit-details-marker {
   color: var(--accent);
 }
 .look__theme svg {
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
 }
 @media (max-width: 374px) {
   .look {
@@ -479,6 +478,13 @@ summary::-webkit-details-marker {
 @media (min-width: 640px) {
   .look__swatches {
     grid-template-columns: repeat(11, var(--sw-tap));
+  }
+}
+/* on a computer the line and the colours stand in the middle (Olesia, 2026-12-03) */
+@media (min-width: 1024px) {
+  .look {
+    align-items: center;
+    text-align: center;
   }
 }
 
