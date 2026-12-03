@@ -137,6 +137,11 @@ ol {
   font-stretch: 63%;
   line-height: var(--lh-42);
 }
+/* on 390 px a last word would otherwise sit alone on its own line */
+.hero__title,
+.hero__sub {
+  text-wrap: balance;
+}
 
 /* controls */
 .button-primary,
@@ -1158,6 +1163,34 @@ summary::-webkit-details-marker {
 @media (hover: hover) {
   .to-top:hover {
     border-width: 2px;
+  }
+}
+
+/* «як почати \/» stuck to the bottom of a phone screen (sticky-start.ts): the column's width, above the home bar */
+.sticky-start {
+  position: fixed;
+  right: calc(var(--pad-screen-x) + env(safe-area-inset-right));
+  bottom: calc(var(--pad-screen-x) + env(safe-area-inset-bottom));
+  left: calc(var(--pad-screen-x) + env(safe-area-inset-left));
+  z-index: 9;
+}
+.sticky-start[hidden] {
+  display: none;
+}
+/* the page ends below it, so the footer stays readable */
+body:has(.sticky-start) {
+  padding-bottom: calc(var(--sticky-start-h, 0px) + var(--pad-screen-x) + env(safe-area-inset-bottom));
+}
+/* «вгору» steps up above it while it is there */
+[data-sticky-shown] .to-top {
+  bottom: calc(var(--sticky-start-h, 0px) + var(--pad-screen-x) * 2 + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .sticky-start {
+    display: none;
+  }
+  body:has(.sticky-start) {
+    padding-bottom: 0;
   }
 }
 
