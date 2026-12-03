@@ -93,14 +93,35 @@ describe('the chat with AI (block 3)', () => {
     expect(visible()).toBe(12);
   });
 
-  it('a touch, a wheel or a key on the chat stops the motion and shows it all (WCAG 2.2.2)', () => {
+  it('a tap doesn\'t end it: the chat goes on, and a finger that scrolled up keeps its place until the bottom', () => {
+    vi.useFakeTimers();
+    const log = load(ukHtml);
+    mountChat(document, { reducedMotion: false });
+    onScreen(true);
+    vi.advanceTimersByTime(2500);
+    const before = visible();
+    log.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    log.dispatchEvent(new Event('touchstart', { bubbles: true }));
+    log.scrollTop = 200;
+    vi.advanceTimersByTime(5000);
+    expect(visible()).toBeGreaterThan(before);
+    expect(visible()).toBeLessThan(12);
+    expect(log.scrollTop).toBe(200);
+    log.scrollTop = 1000;
+    log.dispatchEvent(new Event('scroll'));
+    vi.advanceTimersByTime(60_000);
+    expect(visible()).toBe(12);
+    expect(log.scrollTop).toBe(1000);
+  });
+
+  it('a wheel or a key on the chat stops the motion and shows it all (WCAG 2.2.2)', () => {
     vi.useFakeTimers();
     const log = load(ukHtml);
     mountChat(document, { reducedMotion: false });
     onScreen(true);
     vi.advanceTimersByTime(2500);
     expect(visible()).toBeLessThan(12);
-    log.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    log.dispatchEvent(new Event('keydown', { bubbles: true }));
     expect(visible()).toBe(12);
     expect(document.querySelector('.ai-chat__typing')).toBeNull();
     vi.advanceTimersByTime(60_000);

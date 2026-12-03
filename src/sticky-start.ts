@@ -1,7 +1,7 @@
 import { EASE, MS, play, whenDone } from './motion';
 
 /*
- * «як почати \/» that sticks to the bottom of a phone screen: it comes up
+ * «як почати \/» that sticks to the bottom edge of a phone screen, screen-wide: it comes up
  * once the same button in the hero has scrolled away, and goes down while
  * the «як почати» section itself is in view. Below that section its arrow
  * turns up, since the section is above by then. On desktop the card with
@@ -32,7 +32,7 @@ function slide(el: HTMLElement, shown: boolean, state: { shown: boolean }): void
   if (shown === state.shown) return;
   state.shown = shown;
   el.getAnimations?.().forEach((run) => run.cancel());
-  const below = { transform: 'translateY(calc(100% + var(--pad-screen-x) + env(safe-area-inset-bottom)))' };
+  const below = { transform: 'translateY(100%)' };
   if (shown) {
     el.hidden = false;
     play(el, [below, { transform: 'none' }], { duration: MS.s, easing: EASE.out });

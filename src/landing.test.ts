@@ -13,6 +13,7 @@ const PAGES = {
     failed: 'не вдалося скопіювати',
     codeLink: 'код на GitHub',
     firstFeature: 'під тебе, а не навпаки',
+    howWeWork: 'як ми працюємо',
   },
   en: {
     html: enHtml,
@@ -21,6 +22,7 @@ const PAGES = {
     failed: "couldn't copy",
     codeLink: 'code on GitHub',
     firstFeature: 'built around you, not the other way round',
+    howWeWork: 'how we work',
   },
 } as const;
 type Lang = keyof typeof PAGES;
@@ -285,8 +287,10 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
 
     it('on a wide screen opens every feature, and no question', () => {
       load('unknown', true, lang);
-      // 5 features and 9 questions (LANDING-CUT.md), and «як ми працюємо»
-      expect(document.querySelectorAll('[data-accordion]')).toHaveLength(15);
+      // 5 features and 9 questions (LANDING-CUT.md); «як ми працюємо» is always open, a plain title (Olesia, 2026-12-03)
+      expect(document.querySelectorAll('[data-accordion]')).toHaveLength(14);
+      expect(document.querySelector('.faq--static h3')!.textContent).toBe(page.howWeWork);
+      expect(document.querySelector('.faq--static .icon-pm')).toBeNull();
       expect(openTitles()).toHaveLength(5);
       expect(document.querySelectorAll('details.faq[open]')).toHaveLength(0);
     });
@@ -301,7 +305,10 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
 
     it('repeats the words of the hero', () => {
       const heading = document.querySelector('.hero__title')!.textContent;
-      const line = document.querySelector('.hero__sub')!.textContent;
+      // the line breaks after the first comma on the page; the preview reads it as a space
+      const sub = document.querySelector('.hero__sub')!;
+      sub.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
+      const line = sub.textContent;
       expect(meta('og:title')).toBe(`body.log — ${heading}`);
       expect(meta('og:description')).toBe(line);
     });
