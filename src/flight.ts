@@ -46,6 +46,8 @@ export const PLANES: readonly Plane[] = [
 
 /** Noto Sans Mono's advance is about 0.6 em. */
 const ADVANCE = 0.6;
+/** Seconds between drawn frames, as the hero scene. */
+const FLIGHT_FRAME = 1 / 31;
 /** One row: 1.05 em, as the hero scenes. */
 const lineOf = (plane: Plane) => plane.size * 1.05;
 /** Where the glyph's baseline sits in its row. */
@@ -200,11 +202,16 @@ export function startFlight({ root, canvas, reducedMotion, scheme }: FlightHost)
 
   const draw = () => drawFlight(ctx, runs, colours, w, h, font);
   const moves = () => !reducedMotion.matches && document.visibilityState !== 'hidden';
+  let gathered = 0;
   const tick = (now: number) => {
-    const dt = Math.min(0.05, (now - last) / 1000);
+    gathered += Math.min(0.05, (now - last) / 1000);
     last = now;
-    advance(runs, dt, w, h);
-    draw();
+    // a slow background needs no more than ~30 frames a second; a 120 Hz screen would draw four times as often
+    if (gathered >= FLIGHT_FRAME) {
+      advance(runs, gathered, w, h);
+      draw();
+      gathered = 0;
+    }
     frame = requestAnimationFrame(tick);
   };
   const run = () => {
@@ -214,6 +221,7 @@ export function startFlight({ root, canvas, reducedMotion, scheme }: FlightHost)
     if (moves()) {
       frame = requestAnimationFrame((now) => {
         last = now;
+        gathered = 0;
         frame = requestAnimationFrame(tick);
       });
     }

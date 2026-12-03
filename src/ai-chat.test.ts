@@ -53,7 +53,10 @@ describe('the chat with AI (block 3)', () => {
     const log = load(ukHtml);
     expect(log.getAttribute('tabindex')).toBe('0');
     expect(log.getAttribute('role')).toBe('region');
-    expect(document.getElementById(log.getAttribute('aria-labelledby')!)!.textContent).toContain('погортай угору');
+    // its own name; the caption about scrolling stays under it, read once
+    expect(log.getAttribute('aria-label')).toBe('приклад розмови з ШІ');
+    expect(log.hasAttribute('aria-labelledby')).toBe(false);
+    expect(document.getElementById('chat-caption')!.textContent).toContain('погортай угору');
   });
 
   it('with «reduce motion»: the whole chat at once, scrolled to the bottom', () => {
