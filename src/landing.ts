@@ -225,12 +225,13 @@ function wirePrompt(doc: Document, showToast: ShowToast, env: PromptEnv): void {
 }
 
 /**
- * On a wide screen every accordion starts open (Olesia, 2026-11-20);
- * on a phone only the ones the markup opens.
+ * On a wide screen every feature starts open (Olesia, 2026-11-20);
+ * on a phone only the ones the markup opens. The questions start closed
+ * everywhere (Olesia, 2026-12-03).
  */
 function openAccordions(doc: Document, isWide: boolean): void {
   if (!isWide) return;
-  for (const details of doc.querySelectorAll<HTMLDetailsElement>('[data-accordion]')) {
+  for (const details of doc.querySelectorAll<HTMLDetailsElement>('details.feature[data-accordion]')) {
     details.open = true;
   }
 }

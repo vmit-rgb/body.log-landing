@@ -137,6 +137,11 @@ ol {
   font-stretch: 63%;
   line-height: var(--lh-42);
 }
+/* on 390 px a last word would otherwise sit alone on its own line */
+.hero__title,
+.hero__sub {
+  text-wrap: balance;
+}
 
 /* controls */
 .button-primary,
@@ -366,8 +371,8 @@ summary::-webkit-details-marker {
   display: flex;
   flex-direction: column;
   gap: var(--gap-items);
-  /* one axis with the body; + / − on the line of the questions' ones */
-  padding: 0 var(--gap-items) var(--gap-micro);
+  /* one axis with the body; + / − on the line of the questions' ones; air under a closed one (Olesia, 2026-12-03) */
+  padding: 0 var(--gap-items) var(--gap-group);
 }
 .feature__row {
   display: flex;
@@ -388,8 +393,7 @@ summary::-webkit-details-marker {
   display: flex;
   flex-direction: column;
   gap: var(--gap-group);
-  margin-top: var(--gap-items);
-  padding: 0 var(--gap-items) var(--gap-inner);
+  padding: 0 var(--gap-items) var(--gap-section);
 }
 .feature__text {
   display: flex;
@@ -463,8 +467,9 @@ summary::-webkit-details-marker {
   color: var(--accent);
 }
 .look__theme svg {
-  width: 24px;
-  height: 24px;
+  /* the sun / moon a little bigger than the colour dots (Olesia, 2026-12-03) */
+  width: 48px;
+  height: 48px;
 }
 @media (max-width: 374px) {
   .look {
@@ -474,6 +479,13 @@ summary::-webkit-details-marker {
 @media (min-width: 640px) {
   .look__swatches {
     grid-template-columns: repeat(11, var(--sw-tap));
+  }
+}
+/* on a computer the line and the colours stand in the middle (Olesia, 2026-12-03) */
+@media (min-width: 1024px) {
+  .look {
+    align-items: center;
+    text-align: center;
   }
 }
 
@@ -1158,6 +1170,34 @@ summary::-webkit-details-marker {
 @media (hover: hover) {
   .to-top:hover {
     border-width: 2px;
+  }
+}
+
+/* «як почати \/» stuck to the bottom of a phone screen (sticky-start.ts): the column's width, above the home bar */
+.sticky-start {
+  position: fixed;
+  right: calc(var(--pad-screen-x) + env(safe-area-inset-right));
+  bottom: calc(var(--pad-screen-x) + env(safe-area-inset-bottom));
+  left: calc(var(--pad-screen-x) + env(safe-area-inset-left));
+  z-index: 9;
+}
+.sticky-start[hidden] {
+  display: none;
+}
+/* the page ends below it, so the footer stays readable */
+body:has(.sticky-start) {
+  padding-bottom: calc(var(--sticky-start-h, 0px) + var(--pad-screen-x) + env(safe-area-inset-bottom));
+}
+/* «вгору» steps up above it while it is there */
+[data-sticky-shown] .to-top {
+  bottom: calc(var(--sticky-start-h, 0px) + var(--pad-screen-x) * 2 + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .sticky-start {
+    display: none;
+  }
+  body:has(.sticky-start) {
+    padding-bottom: 0;
   }
 }
 

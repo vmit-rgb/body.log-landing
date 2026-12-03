@@ -15,6 +15,7 @@ import { initLanding } from './landing';
 import { detectPlatform } from './platform';
 import { wireReveal } from './reveal';
 import { wireToTop } from './totop';
+import { wireStickyStart } from './sticky-start';
 
 // the visitor's theme and accent (the head script put the kept ones on already); the row under the settings
 startLook(document, {
@@ -48,4 +49,6 @@ wireCases(document, document.documentElement.lang === 'en' ? 'en' : 'uk');
 // block 3: the chat with an AI, played once when it comes on screen
 mountChat(document, { reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
 wireToTop(document);
+// «як почати» stuck to the bottom of a phone once the hero's button is gone
+wireStickyStart(document, window.matchMedia('(min-width: 1024px)').matches);
 wireReveal(document, leaveLoading(document, performance.now()));

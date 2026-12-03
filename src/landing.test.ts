@@ -13,7 +13,6 @@ const PAGES = {
     failed: 'не вдалося скопіювати',
     codeLink: 'код на GitHub',
     firstFeature: 'під тебе, а не навпаки',
-    firstQuestion: 'хто бачить мої записи?',
   },
   en: {
     html: enHtml,
@@ -22,7 +21,6 @@ const PAGES = {
     failed: "couldn't copy",
     codeLink: 'code on GitHub',
     firstFeature: 'built around you, not the other way round',
-    firstQuestion: 'who sees my entries?',
   },
 } as const;
 type Lang = keyof typeof PAGES;
@@ -279,17 +277,17 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
         .filter((d) => d.open)
         .map((d) => d.querySelector('summary')!.textContent!.trim());
 
-    it('on a phone opens only the first feature and the first question', () => {
+    it('on a phone opens only the first feature; every question starts closed', () => {
       load('android', false, lang);
-      expect(openTitles()).toEqual([expect.stringContaining(page.firstFeature), page.firstQuestion]);
+      expect(openTitles()).toEqual([expect.stringContaining(page.firstFeature)]);
     });
 
-    it('on a wide screen opens all of them', () => {
+    it('on a wide screen opens every feature, and no question', () => {
       load('unknown', true, lang);
-      const all = document.querySelectorAll('[data-accordion]');
-      // «твоя програма за одну розмову» left the accordions for block 3 (LANDING-STRUCTURE.md)
-      expect(all.length).toBe(18);
-      expect(openTitles()).toHaveLength(all.length);
+      // 5 features and 9 questions (LANDING-CUT.md), and «як ми працюємо»
+      expect(document.querySelectorAll('[data-accordion]')).toHaveLength(15);
+      expect(openTitles()).toHaveLength(5);
+      expect(document.querySelectorAll('details.faq[open]')).toHaveLength(0);
     });
   });
 
@@ -383,8 +381,8 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
     it('describe every screen for screen readers and reserve its size', () => {
       const shots = [...document.querySelectorAll<HTMLImageElement>('img')];
       // the hero's three phones gave way to the ASCII scene, the cases bring 7, the warm-ups left with
-      // accordion 3 (LANDING-STRUCTURE.md, blocks 1–3)
-      expect(shots.length).toBe(12);
+      // accordion 3 (LANDING-STRUCTURE.md, blocks 1–3); the workout left with the merged accordion 2 (LANDING-CUT.md)
+      expect(shots.length).toBe(11);
       for (const img of shots) {
         expect(img.alt.length).toBeGreaterThan(10);
         expect(img.getAttribute('width')).toMatch(/^\d+$/);
@@ -405,11 +403,12 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
 describe('the English page mirrors the Ukrainian one', () => {
   /**
    * Tag names, classes and data attributes in document order: the page without its words.
-   * Bold inside a sentence is part of the copy, so <b> without a class is left out.
+   * Bold inside a sentence is part of the copy, and the languages order their words
+   * differently, so <b> without a class and the highlights (.hl) are left out.
    */
   function skeleton(html: string): string[] {
     document.documentElement.innerHTML = html.replace(/<script[\s\S]*?<\/script>/g, '');
-    const elements = [...document.body.querySelectorAll('*')].filter((el) => !(el.tagName === 'B' && !el.className));
+    const elements = [...document.body.querySelectorAll('*')].filter((el) => !(el.tagName === 'B' && (!el.className || el.className === 'hl')));
     return elements.map((el) => {
       const data = Object.keys((el as HTMLElement).dataset).sort().join(',');
       return `${el.tagName}.${el.className}[${data}]`;

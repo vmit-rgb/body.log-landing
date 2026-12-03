@@ -65,6 +65,8 @@ export function sceneEngines(font: string, bg: string): MakeEngine {
 }
 
 /** The scene frame is 430 px wide (engine.js FRAME_W). */
+/** The desktop layout of landing.css: the scene beside the words. */
+const DESKTOP = '(min-width: 1024px)';
 const FRAME_W = 430;
 /** The app steps when 1/31 s has gathered: 30 frames a second on a 60 Hz screen. */
 const FRAME = 1 / 31;
@@ -218,11 +220,13 @@ export function mountHero(doc: Document, { lang, now, reducedMotion, make }: Her
  * «твої, твої, твої» line stays under the switcher. The move plays as a FLIP
  * (from where it was to where it lands, 420 ms); with «reduce motion» it is
  * instant. Only the first turn moves it. The focus stays on the arrow pressed.
+ * On a computer the scene stands beside the title, so nothing moves there:
+ * the layout stays as it is while the months turn.
  */
 function navToTitle(doc: Document, nav: HTMLElement): () => void {
   let moved = false;
   return () => {
-    if (moved) return;
+    if (moved || doc.defaultView?.matchMedia?.(DESKTOP).matches) return;
     const hero = nav.closest<HTMLElement>('.section--hero');
     const sub = hero?.querySelector<HTMLElement>('.hero__sub');
     if (!hero || !sub) return;

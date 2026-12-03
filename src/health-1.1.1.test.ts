@@ -7,7 +7,7 @@ import enHtml from '../en/index.html?raw';
 const PAGES = {
   // Olesia, 2026-11-22: only that steps and km can be connected, nothing more
   uk: { html: ukHtml, line: 'на айфоні можна підключити кроки й км зі «Здоровʼя».' },
-  en: { html: enHtml, line: 'on an iphone you can connect steps and km from Health.' },
+  en: { html: enHtml, line: 'on iphone you can connect steps and km from Health.' },
 } as const;
 
 describe.each(['uk', 'en'] as const)('%s page: «Здоровʼя» on the iPhone', (lang) => {
