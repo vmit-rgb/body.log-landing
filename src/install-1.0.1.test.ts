@@ -66,7 +66,7 @@ describe.each(['uk', 'en'] as const)('%s page: install step', (lang) => {
 
   it('shows the version of the app in the footer', () => {
     load(lang);
-    expect(document.querySelector('.footer')!.textContent).toContain(lang === 'uk' ? 'бета 1.4.0' : 'beta 1.4.0');
+    expect(document.querySelector('.footer')!.textContent).toContain(lang === 'uk' ? 'бета 1.4.1' : 'beta 1.4.1');
   });
 
   it('parts the title and the footer with «|», never «·» (Olesia, 2026-11-29, FIXES-1.3 item 14)', () => {

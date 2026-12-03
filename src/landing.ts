@@ -161,8 +161,9 @@ function wireToast(doc: Document): ShowToast {
 
   return (text, emoticon, isTimed) => {
     const smile = doc.createElement('span');
-    // bold and in the accent, as every emoticon on the page (.emo; Olesia, 2026-11-23, beta 1.2.4)
+    // bold and in the accent, as every emoticon on the page (.emo); kept out of what a screen reader says
     smile.className = 'emo';
+    smile.setAttribute('aria-hidden', 'true');
     smile.textContent = emoticon;
     body.replaceChildren(`${text} `, smile);
     const coming = toast.hidden || leaving;

@@ -14,7 +14,8 @@ describe('food on the landing', () => {
       [ukHtml, 'рахувати їжу комусь допомагає, а комусь шкодить. тому секція «їжа» вмикається, тільки якщо хочеш, і без норм та оцінок.'],
       [enHtml, "tracking food helps some people and harms others. so the “food” section is on only if you want it. it sets no targets and doesn't judge."],
     ] as const) {
-      const warnings = [...html.matchAll(/marker--warn[^>]*>\[!\]<\/span><span class="t-body2">([^<]*)/g)].map((m) => m[1]);
+      const warning = /marker--warn[^>]*>\[!\]<\/span><span class="sr-only">[^<]*<\/span><span class="t-body2">([^<]*)/g;
+      const warnings = [...html.matchAll(warning)].map((m) => m[1]);
       expect(warnings).toHaveLength(3);
       expect(warnings[2]).toBe(line);
     }

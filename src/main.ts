@@ -50,5 +50,5 @@ wireCases(document, document.documentElement.lang === 'en' ? 'en' : 'uk');
 mountChat(document, { reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
 wireToTop(document);
 // «як почати» stuck to the bottom of a phone once the hero's button is gone
-wireStickyStart(document, window.matchMedia('(min-width: 1024px)').matches);
+wireStickyStart(document, window.matchMedia('(min-width: 1024px)'));
 wireReveal(document, leaveLoading(document, performance.now()));

@@ -98,6 +98,14 @@ ol {
   align-items: center;
   gap: var(--gap-items);
 }
+/*
+ * «укр» and «eng» are short words: the padding widens what a finger can hit
+ * past 24 px, the margin keeps them where they stand
+ */
+.lang .link-small {
+  padding-inline: var(--gap-items);
+  margin-inline: calc(-1 * var(--gap-items));
+}
 .lang__slash {
   color: var(--muted);
 }
@@ -472,8 +480,26 @@ summary::-webkit-details-marker {
   height: 48px;
 }
 @media (max-width: 374px) {
+  /* «підлаштовується» is longer than a 320 px line at 42 px */
+  .hero__title {
+    font-size: 38px;
+    line-height: 48px;
+  }
   .look {
     --sw-tap: 40px;
+  }
+  /* no room beside the colours: ☼ / ☾ takes the free sixth cell of their second row */
+  .look__row {
+    position: relative;
+  }
+  .look__theme {
+    position: absolute;
+    top: calc(var(--sw-tap) + var(--gap-micro));
+    left: calc(5 * (var(--sw-tap) + var(--gap-micro)));
+  }
+  .look__theme svg {
+    width: 40px;
+    height: 40px;
   }
 }
 @media (min-width: 640px) {
@@ -511,7 +537,8 @@ summary::-webkit-details-marker {
   --sys-3: #1f1f21;
   --sys-line: rgb(255 255 255 / 10%);
   --sys-ink: #e6e6e8;
-  --sys-mute: #a0a0a6;
+  /* 4.5:1 on the lightest grey, --sys-2 */
+  --sys-mute: #a8a8ae;
   display: flex;
   flex-direction: column;
   align-items: center;

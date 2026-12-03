@@ -123,7 +123,7 @@
           </div>
           <div class="hero__start">
             <p class="t-body1 hero__free">безкоштовно, без реєстрації</p>
-            <a class="button-primary" href="#start">як почати \/</a>
+            <a class="button-primary" href="#start">як почати <span aria-hidden="true" data-arrow>\/</span></a>
           </div>
         </section>
 
@@ -169,7 +169,7 @@
             <div class="ai-chat__phone">
               <div class="ai-chat__status" aria-hidden="true"><span>9:41</span><i>▴ ▮</i></div>
               <div class="ai-chat__head" aria-hidden="true"><span class="ai-chat__av">✦</span><span><b>чат зі ШІ</b><small>будь-який ШІ</small></span></div>
-              <div class="ai-chat__log" tabindex="0" role="region" aria-labelledby="chat-caption" data-chat-log>
+              <div class="ai-chat__log" tabindex="0" role="region" aria-label="приклад розмови з ШІ" data-chat-log>
                 <ol class="ai-chat__list" role="list">
                   <li class="msg msg--me" data-hold="900"><span class="sr-only">ти: </span><span class="ai-chat__pill"><span class="ai-chat__doc" aria-hidden="true">≡</span><span>промпт body.log<small>текст · 1 файл</small></span></span></li>
                   <li class="msg msg--ai" data-hold="900"><span class="sr-only">ШІ: </span><p>якою мовою тобі зручно спілкуватися? будь-якою.</p></li>
@@ -207,7 +207,7 @@
             </div>
             <p class="t-body3 muted" id="chat-caption">розмову скорочено. погортай угору, там уся розмова.</p>
           </div>
-          <p class="t-body1">маєш вправи від фізіотерапевта? дай їх ШІ — і в застосунку буде саме <b class="hl">твоя</b> програма <b class="emo">&lt;3</b></p>
+          <p class="t-body1">маєш вправи від фізіотерапевта? дай їх ШІ — і в застосунку буде саме <b class="hl">твоя</b> програма <b class="emo" aria-hidden="true">&lt;3</b></p>
           <p class="t-body2 muted">немає ШІ? у застосунку натисни «почати без ШІ».</p>
         </section>
 
@@ -232,7 +232,7 @@
                   <div class="settings-scroll">
                     <p class="t-body3 muted settings-scroll__caption" id="settings-scroll-caption">погортай: тут усі налаштування</p>
                     <div class="settings-scroll__frame">
-                      <div class="settings-scroll__screen" tabindex="0" role="region" aria-labelledby="settings-scroll-caption">
+                      <div class="settings-scroll__screen" tabindex="0" role="region" aria-label="екран налаштувань">
                         <img src="/screens/p1-settings-scroll.webp" width="440" height="4585" alt="усі налаштування кейса «після травми коліна»: самопочуття з повзунком «біль у коліні» і коли питати, тренування з вправами від фізіотерапевта, акцентний колір, доступність" loading="lazy" decoding="async" />
                       </div>
                     </div>
@@ -286,7 +286,7 @@
             <details class="feature" data-accordion>
               <summary class="feature__trigger">
                 <span class="feature__row"><span class="feature__title">без тиску</span><span class="icon-pm icon-pm--big" aria-hidden="true"></span></span>
-                <span class="feature__meta t-body1">без сповіщень і серій. пропущений день — просто день <b class="emo">:)</b></span>
+                <span class="feature__meta t-body1">без сповіщень і серій. пропущений день — просто день <b class="emo" aria-hidden="true">:)</b></span>
               </summary>
               <div class="feature__body feature__body--stack">
                 <div class="feature__text t-body2">
@@ -343,10 +343,10 @@
           <div class="console">
             <h2 id="warnings-title" class="t-h4">що варто знати</h2>
             <ul class="list list--console" role="list">
-              <li class="list__row"><span class="marker marker--warn" aria-label="важливо">[!]</span><span class="t-body2">це щоденник, а не лікар: застосунок нічого не діагностує й не радить. якщо щось болить — до лікаря.</span></li>
-              <li class="list__row"><span class="marker marker--warn" aria-label="важливо">[!]</span><span class="t-body2">вправи підбирає ШІ разом з тобою — це не програма від фахівця. краще, коли вправи даєш ти, наприклад від фізіотерапевта <b class="emo">&lt;3</b>. посилання й пояснення від ШІ позначені *: перевіряй їх.</span></li>
-              <li class="list__row"><span class="marker marker--warn" aria-label="важливо">[!]</span><span class="t-body2">рахувати їжу комусь допомагає, а комусь шкодить. тому секція «їжа» вмикається, тільки якщо хочеш, і без норм та оцінок.</span></li>
-              <li class="list__row"><span class="marker marker--muted" aria-label="до відома">[i]</span><span class="t-body2">записи живуть на одному телефоні: збережи копію, щоб їх не загубити.</span></li>
+              <li class="list__row"><span class="marker marker--warn" aria-hidden="true">[!]</span><span class="sr-only">важливо: </span><span class="t-body2">це щоденник, а не лікар: застосунок нічого не діагностує й не радить. якщо щось болить — до лікаря.</span></li>
+              <li class="list__row"><span class="marker marker--warn" aria-hidden="true">[!]</span><span class="sr-only">важливо: </span><span class="t-body2">вправи підбирає ШІ разом з тобою — це не програма від фахівця. краще, коли вправи даєш ти, наприклад від фізіотерапевта <b class="emo" aria-hidden="true">&lt;3</b>. посилання й пояснення від ШІ позначені *: перевіряй їх.</span></li>
+              <li class="list__row"><span class="marker marker--warn" aria-hidden="true">[!]</span><span class="sr-only">важливо: </span><span class="t-body2">рахувати їжу комусь допомагає, а комусь шкодить. тому секція «їжа» вмикається, тільки якщо хочеш, і без норм та оцінок.</span></li>
+              <li class="list__row"><span class="marker marker--muted" aria-hidden="true">[i]</span><span class="sr-only">до відома: </span><span class="t-body2">записи живуть на одному телефоні: збережи копію, щоб їх не загубити.</span></li>
             </ul>
           </div>
         </section>
@@ -369,7 +369,7 @@
             <div class="tab-panel" id="steps-android" role="tabpanel" aria-labelledby="tab-android">
               <ol class="steps t-body1">
                 <li>відкрий <a class="link-inline" href="%VITE_APP_URL%" data-app-link>застосунок</a> у Chrome.</li>
-                <li>натисни «встановити» в застосунку або меню ⋮ -> «встановити застосунок».</li>
+                <li>натисни «встановити» в застосунку або меню ⋮ <span aria-hidden="true">-></span><span class="sr-only">далі</span> «встановити застосунок».</li>
                 <li>відкрий застосунок з головного екрана — далі все там.</li>
               </ol>
               <div data-install-demo="android"></div>
@@ -378,8 +378,8 @@
             <div class="tab-panel" id="steps-iphone" role="tabpanel" aria-labelledby="tab-iphone" hidden>
               <ol class="steps t-body1">
                 <li>відкрий <a class="link-inline" href="%VITE_APP_URL%" data-app-link>застосунок</a> у Safari.</li>
-                <li>натисни ⋯ (на старіших айфонах — ⍐ унизу) -> «поділитися» -> «на початковий екран».</li>
-                <li>перемикач «відкрити як вебзастосунок» лиши увімкненим -> «додати».</li>
+                <li>натисни ⋯ (на старіших айфонах — ⍐ унизу) <span aria-hidden="true">-></span><span class="sr-only">далі</span> «поділитися» <span aria-hidden="true">-></span><span class="sr-only">далі</span> «на початковий екран».</li>
+                <li>перемикач «відкрити як вебзастосунок» лиши увімкненим <span aria-hidden="true">-></span><span class="sr-only">далі</span> «додати».</li>
                 <li>відкрий застосунок з головного екрана й налаштовуй уже там, не в Safari.</li>
               </ol>
               <div data-install-demo="iphone"></div>
@@ -453,7 +453,7 @@
           <details class="faq" data-accordion>
             <summary class="faq__trigger"><span class="faq__question">як стерти свої дані?</span><span class="icon-pm" aria-hidden="true"></span></summary>
             <div class="faq__body t-body2"><ul class="bullets">
-              <li>налаштування -> «видалення».</li>
+              <li>налаштування <span aria-hidden="true">-></span><span class="sr-only">далі</span> «видалення».</li>
               <li>можна видалити тільки записи або стерти все разом з налаштуваннями.</li>
               <li>спершу збережи копію, якщо записи ще знадобляться.</li>
             </ul></div>
@@ -511,7 +511,7 @@
     </div>
 
     <footer class="footer t-body3">
-      <p class="muted">body.log <span class="sep" aria-hidden="true">|</span> бета 1.4.0</p>
+      <p class="muted">body.log <span class="sep" aria-hidden="true">|</span> бета 1.4.1</p>
       <p class="muted">© 2026 (Олеся + Нитка / AI)</p>
       <nav class="author-links" aria-label="посилання авторок">
         <a class="link-small" href="https://www.linkedin.com/in/kishtanovao/" target="_blank" rel="noopener noreferrer" data-author-link>LinkedIn</a>
@@ -520,7 +520,7 @@
       </nav>
     </footer>
 
-    <a class="button-primary sticky-start" href="#start" data-sticky-start hidden>як почати \/</a>
+    <a class="button-primary sticky-start" href="#start" data-sticky-start hidden>як почати <span aria-hidden="true" data-arrow>\/</span></a>
     <button type="button" class="to-top" aria-label="вгору" hidden><svg class="to-top__icon" viewBox="0 0 25 25" aria-hidden="true" focusable="false"><path d="M11.5567 6.98574C12.1436 6.50665 13.0098 6.54052 13.557 7.08795L21.5623 15.0973C22.1459 15.6812 22.1459 16.6284 21.5623 17.2123C20.9787 17.7962 20.032 17.7962 19.4484 17.2123L12.5 10.2604L5.5516 17.2123C4.96802 17.7962 4.02125 17.7962 3.43768 17.2123C2.85411 16.6284 2.85411 15.6812 3.43768 15.0973L11.443 7.08795L11.5567 6.98574Z" fill="currentColor"/></svg></button>
 
     <div class="toast" role="status" aria-live="polite" hidden>

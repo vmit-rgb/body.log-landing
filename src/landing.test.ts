@@ -134,6 +134,7 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
     it('copies the prompt and says its version; × closes the toast', async () => {
       document.querySelector<HTMLButtonElement>('[data-copy-prompt]')!.click();
       await vi.waitFor(() => expect(toast().textContent).toContain(`${page.copied} :)`));
+      expect(toast().querySelector('.emo')!.getAttribute('aria-hidden')).toBe('true');
       expect(writeText).toHaveBeenCalledWith('You are helping…');
       document.querySelector<HTMLButtonElement>('.toast__close')!.click();
       expect(toast().hidden).toBe(true);
@@ -394,7 +395,9 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
     it('lets the keyboard reach the screen that scrolls inside the still frame', () => {
       const screen = document.querySelector<HTMLElement>('.settings-scroll__frame > .settings-scroll__screen')!;
       expect(screen.tabIndex).toBe(0);
-      expect(screen.getAttribute('aria-labelledby')).toBe('settings-scroll-caption');
+      // a name of its own, so the caption above is not read twice
+      expect(screen.getAttribute('aria-label')).toBeTruthy();
+      expect(screen.hasAttribute('aria-labelledby')).toBe(false);
       expect(document.querySelector<HTMLElement>('.settings-scroll__frame')!.hasAttribute('tabindex')).toBe(false);
     });
   });
@@ -420,5 +423,23 @@ describe('the English page mirrors the Ukrainian one', () => {
     // The English long settings screenshot is taller, so its crop has its own offsets.
     const en = skeleton(enHtml).map((s) => s.replace(' crop--accessibility-en', ''));
     expect(en).toEqual(uk);
+  });
+});
+
+describe('screen readers hear words, not ASCII signs', () => {
+  /** Arrows, emoticons and markers drawn with ASCII: read aloud they are punctuation. */
+  const SIGNS = [' -> ', '\\/', '/\\', '<3', ':)', '[!]', '[i]'];
+
+  it.each([['uk', ukHtml], ['en', enHtml]])('%s: every sign in the text is hidden from them', (_lang, html) => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+    const heard: string[] = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = ` ${node.textContent} `;
+      const parent = node.parentElement!;
+      if (parent.closest('script, style, pre, [aria-hidden="true"]')) continue;
+      if (SIGNS.some((sign) => text.includes(sign))) heard.push(node.textContent!.trim().slice(0, 40));
+    }
+    expect(heard).toEqual([]);
   });
 });
