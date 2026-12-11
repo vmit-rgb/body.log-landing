@@ -811,8 +811,18 @@ summary::-webkit-details-marker {
   gap: var(--gap-items);
   scroll-snap-align: start;
 }
+/* the screens lie one on another, so the old one fades out where the new one comes in */
+.case__phone {
+  display: grid;
+}
 .case__phone .shot {
+  grid-area: 1 / 1;
   width: 100%;
+}
+/* a tap on the phone turns its screen (src/cases.ts) */
+.case__phone--turns {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 .case__phone .shot[hidden] {
   display: none;
