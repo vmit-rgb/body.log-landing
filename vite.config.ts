@@ -33,6 +33,8 @@ export default defineConfig(({ mode }) => {
     test: {
       environment: 'jsdom',
       include: ['src/**/*.test.ts'],
+      // the stylesheets are read as text by motion-guard.test.ts; other CSS stays out of the tests
+      css: { include: [/\/styles\/[\w-]+\.css/] },
       coverage: {
         provider: 'v8',
         reporter: ['text', 'lcov'],

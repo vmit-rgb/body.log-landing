@@ -1,4 +1,4 @@
-import { EASE, MS, STAGGER_MS, canAnimate, glyphs, play, stagger, whenAllDone, whenDone } from './motion';
+import { EFFECTS, SPATIAL, STAGGER_MS, canAnimate, glyphs, play, stagger, whenAllDone, whenDone } from './motion';
 
 /*
  * The accordions open and close as in the app (body.log src/ui/accordion.ts,
@@ -21,8 +21,8 @@ function glint(details: HTMLElement, summary: HTMLElement, open: boolean): void 
   light.setAttribute('aria-hidden', 'true');
   details.append(light);
   const run = open
-    ? play(light, [{ transform: 'translateY(0)', opacity: 0.9 }, { transform: `translateY(${top}px)`, opacity: 1, offset: 0.12 }, { transform: `translateY(${bottom}px)`, opacity: 0 }], { duration: MS.m, easing: EASE.out })
-    : play(light, [{ transform: `translateY(${bottom}px)`, opacity: 0 }, { transform: `translateY(${top}px)`, opacity: 0.9, offset: 0.8 }, { transform: 'translateY(0)', opacity: 0 }], { duration: MS.s, delay: MS.xs, easing: EASE.in });
+    ? play(light, [{ transform: 'translateY(0)', opacity: 0.9 }, { transform: `translateY(${top}px)`, opacity: 1, offset: 0.12 }, { transform: `translateY(${bottom}px)`, opacity: 0 }], SPATIAL.default)
+    : play(light, [{ transform: `translateY(${bottom}px)`, opacity: 0 }, { transform: `translateY(${top}px)`, opacity: 0.9, offset: 0.8 }, { transform: 'translateY(0)', opacity: 0 }], { ...SPATIAL.fast, delay: EFFECTS.fast.duration });
   whenDone(run, () => light.remove());
 }
 
@@ -41,7 +41,7 @@ function open(details: HTMLDetailsElement, summary: HTMLElement, body: HTMLEleme
   details.classList.remove(CLOSING);
   details.open = true;
   body.style.overflow = 'hidden';
-  const grow = play(body, [{ height: '0px' }, { height: `${body.scrollHeight}px` }], { duration: MS.m, easing: EASE.out });
+  const grow = play(body, [{ height: '0px' }, { height: `${body.scrollHeight}px` }], SPATIAL.default);
   whenDone(grow, () => body.style.removeProperty('overflow'));
   stagger(rowsOf(body));
   glint(details, summary, true);
@@ -52,10 +52,10 @@ function close(details: HTMLDetailsElement, summary: HTMLElement, body: HTMLElem
   details.classList.add(CLOSING);
   const rows = rowsOf(body).slice(0, 12);
   const leaving = rows.map((row, i) => play(row, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }], {
-    duration: MS.xs, delay: (rows.length - 1 - i) * STAGGER_MS, easing: EASE.in, fill: 'forwards',
+    ...EFFECTS.fast, delay: (rows.length - 1 - i) * STAGGER_MS, fill: 'forwards',
   }));
   body.style.overflow = 'hidden';
-  const fold = play(body, [{ height: `${body.scrollHeight}px` }, { height: '0px' }], { duration: MS.m, delay: MS.xs, easing: EASE.in, fill: 'forwards' });
+  const fold = play(body, [{ height: `${body.scrollHeight}px` }, { height: '0px' }], { ...SPATIAL.default, delay: EFFECTS.fast.duration, fill: 'forwards' });
   glint(details, summary, false);
   whenAllDone([fold], () => {
     // tapped again while folding: open() has taken over

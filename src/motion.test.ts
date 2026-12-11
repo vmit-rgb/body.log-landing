@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ukHtml from '../index.html?raw';
 import enHtml from '../en/index.html?raw';
 import { leaveLoading } from './boot';
+import { EFFECTS } from './motion';
 import { initLanding } from './landing';
 import { wireReveal } from './reveal';
 
@@ -154,10 +155,10 @@ describe('loading screen (as in the app)', () => {
     }
   });
 
-  it('stays at least 240 ms, then flies apart and melts; the page comes in after it', () => {
+  it('stays at least the slow effects time, then flies apart and melts; the page comes in after it', () => {
     load();
     const after = leaveLoading(document, 100);
-    expect(after).toBe(140 + 240);
+    expect(after).toBe(EFFECTS.slow.duration - 100 + EFFECTS.slow.duration);
     const layer = document.getElementById('loading')!;
     expect(layer.style.pointerEvents).toBe('none');
     const spread = runs.find((run) => run.el === layer.querySelector('.ld'));

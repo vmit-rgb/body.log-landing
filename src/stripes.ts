@@ -1,4 +1,4 @@
-import { EASE, MS, canAnimate, play, whenAllDone } from './motion';
+import { canAnimate, SPATIAL, play, whenAllDone } from './motion';
 
 /*
  * The install tabs switch in stripes, as the tabs in the app (body.log
@@ -12,8 +12,8 @@ import { EASE, MS, canAnimate, play, whenAllDone } from './motion';
 /** Whether the point at `x` (0 … 1 across the host) is filled. */
 type Filled = (x: number) => boolean;
 
-const LAG = MS.m / 4;
-const RUN = MS.m - LAG;
+const LAG = SPATIAL.fast.duration / 4;
+const RUN = SPATIAL.fast.duration - LAG;
 
 /** Uneven widths, wide and narrow bars mixed, as in the Figma frames. */
 function cuts(n: number): { left: number; width: number }[] {
@@ -59,7 +59,7 @@ function stripeRun(host: HTMLElement, was: Filled, will: Filled, dir: 1 | -1, do
       { backgroundColor: middle, opacity: 1, transform: thin(0.5, 0.35), offset: 0.35 },
       { backgroundColor: middle, opacity: 1, transform: thin(0.25, 0.35), offset: 0.7 },
       { backgroundColor: accent, opacity: will(mid) ? 1 : 0, transform: 'scaleX(1)' },
-    ], { duration: RUN, delay: Math.round((dir < 0 ? 1 - mid : mid) * LAG), easing: EASE.out, fill: 'both' });
+    ], { duration: RUN, delay: Math.round((dir < 0 ? 1 - mid : mid) * LAG), easing: SPATIAL.fast.easing, fill: 'both' });
   });
   whenAllDone(runs, () => {
     box.remove();
@@ -69,7 +69,7 @@ function stripeRun(host: HTMLElement, was: Filled, will: Filled, dir: 1 | -1, do
 
 /** The label turns from `from` to `to` halfway through. */
 function swapText(el: HTMLElement, from: string, to: string): void {
-  play(el, [{ color: from }, { color: from, offset: 0.5 }, { color: to, offset: 0.51 }, { color: to }], { duration: MS.m });
+  play(el, [{ color: from }, { color: from, offset: 0.5 }, { color: to, offset: 0.51 }, { color: to }], { duration: SPATIAL.fast.duration });
 }
 
 /** Tabs side by side: the fill flows out of `from` and gathers in `to`. Call after the selection changed. */
