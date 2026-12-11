@@ -45,6 +45,22 @@ describe('three cases', () => {
     expect(shown(third)).toEqual(['/screens/p3-home.webp']);
   });
 
+  it('a tap on the phone turns its screen as the link does', () => {
+    load(ukHtml);
+    wireCases(document, 'uk');
+    const first = cases()[0]!;
+    first.querySelector<HTMLElement>('.case__phone')!.click();
+    expect(shown(first)).toEqual(['/screens/p1-section.webp']);
+    expect(next(first).textContent).toBe('показати: головну');
+  });
+
+  it('loads every screen once the page has loaded, the hidden ones too', () => {
+    load(ukHtml);
+    wireCases(document, 'uk');
+    const lazy = [...document.querySelectorAll('.case__phone img')].filter((img) => img.getAttribute('loading') !== 'eager');
+    expect(lazy).toEqual([]);
+  });
+
   it('a case turns on its own; English says «show»', () => {
     load(enHtml);
     wireCases(document, 'en');
