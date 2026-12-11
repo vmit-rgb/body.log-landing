@@ -1,4 +1,4 @@
-import { EASE, MS, moving, play, whenDone } from './motion';
+import { EFFECTS, moving, play, SPATIAL, whenDone } from './motion';
 
 /*
  * «вгору», as in the app (body.log src/screens/bar.ts, Figma button/to-top
@@ -21,10 +21,10 @@ function fade(el: HTMLElement, shown: boolean, state: { shown: boolean }): void 
   el.getAnimations?.().forEach((run) => run.cancel());
   if (shown) {
     el.hidden = false;
-    play(el, [{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'none' }], { duration: MS.s, easing: EASE.out });
+    play(el, [{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'none' }], SPATIAL.fast);
     return;
   }
-  const out = play(el, [{ opacity: 1 }, { opacity: 0 }], { duration: MS.xs, easing: EASE.in, fill: 'forwards' });
+  const out = play(el, [{ opacity: 1 }, { opacity: 0 }], { ...EFFECTS.fast, fill: 'forwards' });
   whenDone(out, () => {
     if (state.shown) return;
     el.hidden = true;

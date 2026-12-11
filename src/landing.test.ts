@@ -237,7 +237,7 @@ describe.each(['uk', 'en'] as const)('%s page', (lang) => {
     it('opens the author profiles in a new tab without sending the referrer', () => {
       const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-author-link]')];
       expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-        ['LinkedIn', 'https://www.linkedin.com/in/kishtanovao/'],
+        ['LinkedIn', 'https://www.linkedin.com/in/olesia-kk'],
         ['Behance', 'https://www.behance.net/7c29d01a'],
         [page.codeLink, 'https://github.com/vmit-rgb/body.log'],
       ]);

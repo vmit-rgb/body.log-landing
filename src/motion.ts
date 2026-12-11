@@ -1,22 +1,35 @@
 /*
  * Motion of the landing, the same as in the app (body.log src/ui/motion.ts,
  * MICROINTERACTIONS.md in the workspace). No library: the Web Animations API
- * and CSS. Durations only from the scale 120 / 240 / 360 / 420 / 720 / 1200;
- * the stagger step and glyph frames are steps, not durations.
+ * and CSS. Times and curves only from the Material 3 standard scheme below
+ * (motion-guard.test.ts keeps others out and tokens.css equal to it); the
+ * stagger step and glyph frames are steps, not durations.
  * With the phone's «reduce motion» nothing moves.
  */
 
-export const MS = { xs: 120, s: 240, m: 360, l: 420, xl: 720, xxl: 1200 } as const;
+/** The M3 spring of everything that moves, grows or clips. */
+const SPRING = 'cubic-bezier(.27,1.06,.18,1)';
+
+/** Spatial: position, size, clip. Small parts fast, panels default, the whole screen slow. */
+export const SPATIAL = {
+  fast: { duration: 350, easing: SPRING },
+  default: { duration: 500, easing: SPRING },
+  slow: { duration: 750, easing: SPRING },
+} as const;
+
+/** Effects: opacity and colour. */
+export const EFFECTS = {
+  fast: { duration: 150, easing: 'cubic-bezier(.31,.94,.34,1)' },
+  default: { duration: 200, easing: 'cubic-bezier(.34,.8,.34,1)' },
+  slow: { duration: 300, easing: 'cubic-bezier(.34,.88,.34,1)' },
+} as const;
+
+/** For noise and timers, which run evenly. */
+export const LINEAR = 'linear';
 /** Between the items that come in one by one. */
 export const STAGGER_MS = 40;
 /** One glyph frame of + → −. */
 export const FRAME_MS = 80;
-
-export const EASE = {
-  out: 'cubic-bezier(.2,.8,.2,1)',
-  in: 'cubic-bezier(.4,0,1,1)',
-  spring: 'cubic-bezier(.34,1.56,.64,1)',
-} as const;
 
 /** Motion is allowed: the phone doesn't ask to reduce it. */
 export function moving(): boolean {
@@ -62,14 +75,14 @@ export function whenAllDone(runs: readonly (Animation | null)[], done: () => voi
 
 /** The small spring after a tap (no decode on ordinary buttons). */
 export function pop(el: Element | null | undefined, scale = 1.06): void {
-  play(el, [{ transform: 'scale(1)' }, { transform: `scale(${scale})`, offset: 0.45 }, { transform: 'scale(1)' }], { duration: MS.s, easing: EASE.spring });
+  play(el, [{ transform: 'scale(1)' }, { transform: `scale(${scale})`, offset: 0.45 }, { transform: 'scale(1)' }], SPATIAL.fast);
 }
 
 /** The interface assembles before the eyes: items one by one, 40 ms apart, from `rise` px below, starting after `after` ms. */
-export function stagger(items: readonly Element[], rise = 8, duration: number = MS.s, after = 0): Animation[] {
+export function stagger(items: readonly Element[], rise = 8, duration: number = SPATIAL.default.duration, after = 0): Animation[] {
   return items.slice(0, 12).flatMap((item, i) => {
     const run = play(item, [{ opacity: 0, transform: `translateY(${rise}px)` }, { opacity: 1, transform: 'none' }], {
-      duration, delay: after + i * STAGGER_MS, easing: EASE.out, fill: 'backwards',
+      duration, delay: after + i * STAGGER_MS, easing: SPRING, fill: 'backwards',
     });
     return run ? [run] : [];
   });
@@ -94,13 +107,13 @@ export function glyphs(el: HTMLElement, frames: readonly string[]): void {
       return;
     }
     el.dataset.g = frame;
-    play(el, [{ opacity: 0.35 }, { opacity: 1 }], { duration: FRAME_MS, easing: EASE.out });
+    play(el, [{ opacity: 0.35 }, { opacity: 1 }], { duration: FRAME_MS, easing: EFFECTS.fast.easing });
     glyphTimers.set(el, setTimeout(() => step(i + 1), FRAME_MS));
   };
   step(0);
 }
 
-/** Letter by letter within 360 ms; an element inside comes in whole, as one letter. */
+/** Letter by letter within the slow effects time; an element inside comes in whole, as one letter. */
 export function typeIn(el: HTMLElement): void {
   if (!canAnimate(el)) return;
   const parts: Element[] = [];
@@ -118,8 +131,8 @@ export function typeIn(el: HTMLElement): void {
     node.replaceWith(...letters);
     parts.push(...letters);
   }
-  const step = parts.length > 1 ? Math.min(MS.m, parts.length * 14) / (parts.length - 1) : 0;
+  const step = parts.length > 1 ? Math.min(EFFECTS.slow.duration, parts.length * 14) / (parts.length - 1) : 0;
   parts.forEach((part, i) => {
-    play(part, [{ opacity: 0 }, { opacity: 1 }], { duration: MS.xs, delay: Math.round(step * i), easing: EASE.out, fill: 'backwards' });
+    play(part, [{ opacity: 0 }, { opacity: 1 }], { ...EFFECTS.fast, delay: Math.round(step * i), fill: 'backwards' });
   });
 }

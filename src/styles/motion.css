@@ -1,7 +1,8 @@
 /*
  * Motion of the landing, as in the app (body.log src/styles/motion.css,
- * MICROINTERACTIONS.md). Durations only from the scale
- * 120 / 240 / 360 / 420 / 720 / 1200 ms. Moves played from code live in
+ * MICROINTERACTIONS.md). Durations and curves only from the Material 3
+ * tokens in tokens.css; a loop or a timer keeps its own beat
+ * (motion-guard.test.ts lists them). Moves played from code live in
  * src/motion.ts, src/accordion.ts, src/stripes.ts and src/reveal.ts.
  * With the phone's «reduce motion» all of it stays still.
  */
@@ -46,8 +47,8 @@
   .tab,
   .link-small {
     transition:
-      transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      text-decoration-thickness 120ms ease-out;
+      transform var(--spatial-fast) var(--spatial-ease),
+      text-decoration-thickness var(--effects-fast) var(--effects-fast-ease);
   }
   :is(.button-primary, .button-pill, .tab):active {
     transform: scale(0.97);

@@ -1,4 +1,4 @@
-import { MS, canAnimate, stagger } from './motion';
+import { canAnimate, SPATIAL, stagger } from './motion';
 
 /*
  * The page assembles before the eyes, as the app's home after loading
@@ -18,7 +18,7 @@ function partsOf(section: Element): Element[] {
 function show(section: Element): void {
   const parts = partsOf(section);
   parts.forEach((part) => part.classList.remove(WAITING));
-  stagger(parts, 12, MS.m);
+  stagger(parts, 12, SPATIAL.default.duration);
 }
 
 /** `after`: ms until the loading screen is going (boot.ts); the header and hero start then. */
@@ -27,9 +27,9 @@ export function wireReveal(doc: Document, after = 0): void {
   if (!main || !canAnimate(main)) return;
   const [hero, ...rest] = [...main.querySelectorAll(':scope > .section')];
   const top = doc.querySelector('.top');
-  stagger([...(top ? [top] : []), ...(hero ? partsOf(hero) : [])], 12, MS.m, after);
+  stagger([...(top ? [top] : []), ...(hero ? partsOf(hero) : [])], 12, SPATIAL.default.duration, after);
   const side = doc.querySelector('.phone-card');
-  if (side) stagger([side], 12, MS.m, after);
+  if (side) stagger([side], 12, SPATIAL.default.duration, after);
 
   if (typeof IntersectionObserver !== 'function') return;
   const seen = new IntersectionObserver((entries) => {

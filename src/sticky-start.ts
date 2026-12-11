@@ -1,4 +1,4 @@
-import { EASE, MS, play, whenDone } from './motion';
+import { play, SPATIAL, whenDone } from './motion';
 
 /*
  * «як почати \/» that sticks to the bottom edge of a phone screen, screen-wide: it comes up
@@ -35,10 +35,10 @@ function slide(el: HTMLElement, shown: boolean, state: { shown: boolean }): void
   const below = { transform: 'translateY(100%)' };
   if (shown) {
     el.hidden = false;
-    play(el, [below, { transform: 'none' }], { duration: MS.s, easing: EASE.out });
+    play(el, [below, { transform: 'none' }], SPATIAL.default);
     return;
   }
-  const out = play(el, [{ transform: 'none' }, below], { duration: MS.s, easing: EASE.in, fill: 'forwards' });
+  const out = play(el, [{ transform: 'none' }, below], { ...SPATIAL.fast, fill: 'forwards' });
   whenDone(out, () => {
     if (state.shown) return;
     el.hidden = true;

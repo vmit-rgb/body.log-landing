@@ -1,4 +1,4 @@
-import { MS, moving } from './motion';
+import { LINEAR, moving, SPATIAL } from './motion';
 
 /*
  * Theme and accent change, as in the app (body.log src/ui/flicker.ts, 265fbac;
@@ -49,17 +49,17 @@ export function tvFlicker(apply: () => void): void {
     end: () => tv.remove(),
   };
   current = run;
-  tv.animate?.(TV_KEYFRAMES, { duration: MS.xl, easing: 'linear', fill: 'forwards' });
+  tv.animate?.(TV_KEYFRAMES, { duration: SPATIAL.slow.duration, easing: LINEAR, fill: 'forwards' });
   run.timers.push(
     setTimeout(() => {
       run.apply = null;
       apply();
-    }, Math.round(MS.xl * SWAP_AT)),
+    }, Math.round(SPATIAL.slow.duration * SWAP_AT)),
     setTimeout(() => {
       // a newer flicker would have cleared this timer: this one is still the current
       current = null;
       tv.remove();
-    }, MS.xl),
+    }, SPATIAL.slow.duration),
   );
 }
 

@@ -1,7 +1,7 @@
 import { initialTab, type InstallTab } from './install';
 import type { Platform } from './platform';
 import { wireAccordionMotion } from './accordion';
-import { EASE, MS, play, pop, stagger, typeIn, whenDone } from './motion';
+import { play, SPATIAL, pop, stagger, typeIn, whenDone } from './motion';
 import { type Clip, copyText, fetchPrompt, type LoadPrompt, PromptSource } from './prompt';
 import { tabFlow } from './stripes';
 import type { DemoPlayer } from './install-demo';
@@ -122,7 +122,7 @@ function wireToast(doc: Document): ShowToast {
     held.pointer = false;
     leaving = true;
     toast.getAnimations?.().forEach((run) => run.cancel());
-    const out = play(toast, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-100%)', opacity: 0 }], { duration: MS.s, easing: EASE.in, fill: 'forwards' });
+    const out = play(toast, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-100%)', opacity: 0 }], { ...SPATIAL.fast, fill: 'forwards' });
     whenDone(out, () => {
       if (!leaving) return; // a new message came while it was leaving
       leaving = false;
@@ -170,7 +170,7 @@ function wireToast(doc: Document): ShowToast {
     leaving = false;
     toast.getAnimations?.().forEach((run) => run.cancel());
     toast.hidden = false;
-    if (coming) play(toast, [{ transform: 'translateY(-100%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: MS.m, easing: EASE.out });
+    if (coming) play(toast, [{ transform: 'translateY(-100%)', opacity: 0 }, { transform: 'none', opacity: 1 }], SPATIAL.default);
     typeIn(body);
     // the stripe is drawn anew, so it melts from full each time
     const fresh = life.cloneNode() as HTMLElement;

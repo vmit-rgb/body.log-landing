@@ -14,7 +14,12 @@
  * Without JavaScript the scene and the switcher stay hidden; the text is all there.
  */
 
-import { EASE, MS, play } from './motion';
+import { play } from './motion';
+
+/** The scene's own fade and settle, kept as they were. */
+const SCENE_FADE_MS = 240;
+const SCENE_SETTLE_MS = 420;
+const SCENE_EASE = 'cubic-bezier(.2,.8,.2,1)';
 import type { createEngine as CreateEngine } from './hero/engine.js';
 
 export type Lang = 'uk' | 'en';
@@ -210,7 +215,7 @@ export function mountHero(doc: Document, { lang, now, reducedMotion, make }: Her
   const moveUp = navToTitle(doc, nav);
   wireMonthNav(nav, lang, start, (month) => {
     moveUp();
-    void scene.show(month).then(() => play(canvas, [{ opacity: 0.2 }, { opacity: 1 }], { duration: MS.s }));
+    void scene.show(month).then(() => play(canvas, [{ opacity: 0.2 }, { opacity: 1 }], { duration: SCENE_FADE_MS }));
   });
 }
 
@@ -242,7 +247,7 @@ function navToTitle(doc: Document, nav: HTMLElement): () => void {
       play(el, [
         { transformOrigin: 'top left', transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})` },
         { transformOrigin: 'top left', transform: 'none' },
-      ], { duration: MS.l, easing: EASE.out });
+      ], { duration: SCENE_SETTLE_MS, easing: SCENE_EASE });
     }
   };
 }

@@ -6,7 +6,7 @@
  * JavaScript home shows and the link stays hidden.
  */
 
-import { MS, play } from './motion';
+import { EFFECTS, play } from './motion';
 
 const SHOW = { uk: 'показати', en: 'show' } as const;
 
@@ -24,7 +24,7 @@ export function wireCases(doc: Document, lang: keyof typeof SHOW): void {
     link.addEventListener('click', () => {
       at = (at + 1) % shots.length;
       shots.forEach((shot, i) => { shot.hidden = i !== at; });
-      play(shots[at], [{ opacity: 0.2 }, { opacity: 1 }], { duration: MS.s });
+      play(shots[at], [{ opacity: 0.2 }, { opacity: 1 }], EFFECTS.default);
       label();
     });
     label();
